@@ -1,0 +1,1427 @@
+{
+  "generated": "2026-12-01",
+  "note": "背调是证据分级工具，不是判决书。无信号不等于干净；未核实必须标 unknown。评分只由证据驱动，公司类型只改变核查口径，不改分。v1.1 增补薪酬兑现与用工形式两个维度，以及付费内推一票否决。",
+  "grades": [
+    {
+      "id": "A",
+      "label": "低风险",
+      "max": 15,
+      "advice": "可推进，但保留证据与合同审查"
+    },
+    {
+      "id": "B",
+      "label": "中低风险",
+      "max": 30,
+      "advice": "可推进，面试时核实未闭环项"
+    },
+    {
+      "id": "C",
+      "label": "中等风险",
+      "max": 50,
+      "advice": "谨慎推进，先补关键证据"
+    },
+    {
+      "id": "D",
+      "label": "偏高风险",
+      "max": 70,
+      "advice": "除非核心疑点被解释清楚，否则不建议签"
+    },
+    {
+      "id": "E",
+      "label": "高风险",
+      "max": 100,
+      "advice": "建议放弃或要求书面澄清后再评估"
+    }
+  ],
+  "severity_factors": {
+    "high": 1.0,
+    "medium": 0.6,
+    "low": 0.3
+  },
+  "vetoes": [
+    {
+      "id": "fee_any",
+      "label": "任何形式的收费、押金、扣证件",
+      "advice": "正规企业招聘不向候选人收费，直接停止"
+    },
+    {
+      "id": "training_loan",
+      "label": "入职前培训贷/分期学费",
+      "advice": "典型招转培骗局，停止并保留证据"
+    },
+    {
+      "id": "pyramid",
+      "label": "拉人头、层级返利、以发展下线计酬",
+      "advice": "疑似传销，停止"
+    },
+    {
+      "id": "overseas_scam",
+      "label": "境外高薪、包机票、无明确雇主与签证",
+      "advice": "高度疑似跨境诈骗，停止并核实"
+    },
+    {
+      "id": "entity_missing",
+      "label": "招聘主体无法在官方登记中对应",
+      "advice": "主体不明，不能签"
+    },
+    {
+      "id": "dishonest",
+      "label": "公司被列为失信被执行人且未履行",
+      "advice": "薪酬与履约风险极高"
+    },
+    {
+      "id": "paid_referral",
+      "label": "付费内推、保 offer、买岗位",
+      "advice": "正规招聘不向候选人收取任何内推或安置费用；停止付款，保留转账与聊天记录并向平台举报。"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "entity",
+      "name": "主体真实性",
+      "weight": 5,
+      "question": "和我签合同的是谁？这个主体真实存在吗？",
+      "signals": [
+        {
+          "id": "entity_missing",
+          "label": "招聘公司名与工商登记主体对不上",
+          "keywords": [
+            "查无此公司",
+            "主体不存在",
+            "名称不一致",
+            "冒用"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "entity_abnormal",
+          "label": "经营异常/吊销/注销",
+          "keywords": [
+            "经营异常",
+            "吊销",
+            "注销",
+            "停业"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "entity_branch_unclear",
+          "label": "分公司/子公司/项目部主体不清",
+          "keywords": [
+            "分公司",
+            "子公司",
+            "项目部",
+            "办事处",
+            "代招"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "registered_capital_tiny",
+          "label": "注册资本明显偏低且无实缴信息",
+          "keywords": [
+            "注册资本低",
+            "实缴为零",
+            "空壳"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "scope_mismatch",
+          "label": "经营范围与招聘业务不匹配",
+          "keywords": [
+            "超范围经营",
+            "经营范围不符"
+          ],
+          "severity": "medium",
+          "weight": 2
+        }
+      ],
+      "positive": [
+        {
+          "id": "official_careers",
+          "label": "官网有独立招聘页与公司主体信息",
+          "keywords": [
+            "官网招聘",
+            "careers",
+            "join us"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "gsxt",
+        "creditchina",
+        "company_career"
+      ],
+      "interview_questions": [
+        "劳动合同的签约主体全称是什么？",
+        "社保和公积金由哪个主体缴纳？",
+        "工作地点与合同主体是否一致？"
+      ]
+    },
+    {
+      "id": "recruitment",
+      "name": "招聘真实性",
+      "weight": 5,
+      "question": "这个岗位是真的在招人，还是在套方案/招生/拉人？",
+      "signals": [
+        {
+          "id": "fee_any",
+          "label": "要求候选人支付任何费用",
+          "keywords": [
+            "押金",
+            "保证金",
+            "服装费",
+            "体检费自理",
+            "内推费",
+            "培训费",
+            "资料费",
+            "扣证件"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "training_loan",
+          "label": "培训贷/先学后付/包就业",
+          "keywords": [
+            "培训贷",
+            "先学后付",
+            "包就业",
+            "包分配",
+            "分期学费",
+            "招转培"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "pyramid",
+          "label": "拉人头/层级返利",
+          "keywords": [
+            "拉人头",
+            "发展下线",
+            "层级返利",
+            "团队计酬",
+            "直销"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "overseas_scam",
+          "label": "境外高薪且信息不透明",
+          "keywords": [
+            "境外高薪",
+            "包机票",
+            "缅北",
+            "柬埔寨",
+            "菲律宾",
+            "无经验高薪"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "vague_jd",
+          "label": "岗位描述空泛、职责与要求矛盾",
+          "keywords": [
+            "岗位职责不详",
+            "要求不限",
+            "工作内容面议",
+            "长期招聘",
+            "急招"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "no_salary_range",
+          "label": "薪资长期面议且无区间",
+          "keywords": [
+            "薪资面议",
+            "待遇面议",
+            "底薪面议"
+          ],
+          "severity": "low",
+          "weight": 1
+        },
+        {
+          "id": "interview_no_company",
+          "label": "面试地点非办公场所/拒绝透露公司全称",
+          "keywords": [
+            "咖啡厅面试",
+            "酒店面试",
+            "不透露公司",
+            "到了再说"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "perpetual_hiring",
+          "label": "同一岗位长期挂网、批量招人",
+          "keywords": [
+            "长期招聘",
+            "常年招聘",
+            "大量招人",
+            "储备干部"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "paid_referral",
+          "label": "付费内推、保 offer、买岗位",
+          "keywords": [
+            "付费内推",
+            "保offer",
+            "保录用",
+            "买岗位",
+            "内推费",
+            "安置费"
+          ],
+          "severity": "high",
+          "weight": 5
+        }
+      ],
+      "positive": [
+        {
+          "id": "clear_process",
+          "label": "流程、团队、汇报线、薪资结构写得清楚",
+          "keywords": [
+            "汇报对象",
+            "薪资结构",
+            "面试流程",
+            "团队规模"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "boss",
+        "zhaopin",
+        "51job",
+        "company_career",
+        "kanzhun"
+      ],
+      "interview_questions": [
+        "这个岗位是新增编制还是替补？",
+        "团队现在多少人，汇报给谁？",
+        "薪资结构中底薪、绩效、奖金各占多少？",
+        "试用期考核标准能否书面说明？"
+      ]
+    },
+    {
+      "id": "compensation",
+      "name": "薪酬与社保",
+      "weight": 4,
+      "question": "钱能不能按时足额拿到？社保公积金按什么基数缴？",
+      "signals": [
+        {
+          "id": "salary_delay",
+          "label": "拖欠工资/缓发/以货抵薪",
+          "keywords": [
+            "拖欠工资",
+            "缓发",
+            "压一个月",
+            "以货抵薪",
+            "发不出工资"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "social_insurance_missing",
+          "label": "不缴或少缴社保",
+          "keywords": [
+            "不交社保",
+            "不缴社保",
+            "没有社保",
+            "社保自理",
+            "试用期不交社保"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "social_insurance_min_base",
+          "label": "按最低基数缴社保",
+          "keywords": [
+            "最低基数",
+            "按最低交",
+            "社保基数低"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "commission_only",
+          "label": "无底薪/纯提成/收入完全取决于业绩",
+          "keywords": [
+            "无底薪",
+            "纯提成",
+            "零底薪",
+            "自负盈亏"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "unpaid_intern",
+          "label": "实习无薪或收费实习",
+          "keywords": [
+            "无薪实习",
+            "付费实习",
+            "实习押金"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "bonus_unclear",
+          "label": "年终奖/绩效口径模糊且无书面约定",
+          "keywords": [
+            "年终奖看老板",
+            "绩效不透明",
+            "奖金口头承诺"
+          ],
+          "severity": "medium",
+          "weight": 2
+        }
+      ],
+      "positive": [
+        {
+          "id": "on_time_pay",
+          "label": "工资按时发放、社保公积金正常",
+          "keywords": [
+            "按时发工资",
+            "五险一金",
+            "公积金正常"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "kanzhun",
+        "maimai",
+        "jobui",
+        "12333"
+      ],
+      "interview_questions": [
+        "工资发放日是每月几号？",
+        "社保公积金按什么基数缴纳？",
+        "试用期薪资比例与考核方式？",
+        "年终奖的计算口径和历史发放情况？"
+      ]
+    },
+    {
+      "id": "compliance",
+      "name": "用工合规",
+      "weight": 4,
+      "question": "合同、试用期、加班、竞业这些条款是否合法合理？",
+      "signals": [
+        {
+          "id": "no_contract",
+          "label": "不签劳动合同/只签空白合同",
+          "keywords": [
+            "不签合同",
+            "空白合同",
+            "合同不给",
+            "劳务协议代替劳动合同"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "contract_entity_mismatch",
+          "label": "合同主体与面试公司不一致",
+          "keywords": [
+            "合同主体不同",
+            "签第三方",
+            "派遣合同",
+            "外包合同"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "probation_too_long",
+          "label": "试用期超出法定上限",
+          "keywords": [
+            "试用期一年",
+            "试用期超过六个月",
+            "长期试用"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "overtime_no_pay",
+          "label": "加班无加班费/无调休",
+          "keywords": [
+            "没有加班费",
+            "无加班费",
+            "义务加班",
+            "调休也没有"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "noncompete_abuse",
+          "label": "竞业限制范围过宽且无补偿",
+          "keywords": [
+            "竞业协议",
+            "竞业限制",
+            "离职不能去同行",
+            "无补偿竞业"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "deposit_contract",
+          "label": "合同含押金/违约金/扣证件条款",
+          "keywords": [
+            "合同押金",
+            "违约金",
+            "扣身份证",
+            "扣押毕业证"
+          ],
+          "severity": "high",
+          "weight": 4
+        }
+      ],
+      "positive": [
+        {
+          "id": "formal_contract",
+          "label": "入职即签正式劳动合同并交付副本",
+          "keywords": [
+            "入职签合同",
+            "合同一式两份",
+            "劳动合同规范"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "12333",
+        "wenshu",
+        "mohrss"
+      ],
+      "interview_questions": [
+        "入职多久签劳动合同？能否给我一份？",
+        "试用期多久、薪资多少、考核标准？",
+        "加班是否有加班费或调休？",
+        "竞业限制是否签、范围与补偿是什么？"
+      ]
+    },
+    {
+      "id": "stability",
+      "name": "经营稳定性",
+      "weight": 4,
+      "question": "公司还能活多久？会不会入职就裁员？",
+      "signals": [
+        {
+          "id": "layoffs",
+          "label": "近期裁员/优化/冻结招聘",
+          "keywords": [
+            "裁员",
+            "优化",
+            "毕业",
+            "冻结招聘",
+            "降薪",
+            "停产"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "losses",
+          "label": "连续亏损/现金流紧张",
+          "keywords": [
+            "连续亏损",
+            "现金流紧张",
+            "欠款",
+            "资金链"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "execution",
+          "label": "被执行/失信/限高",
+          "keywords": [
+            "被执行人",
+            "失信",
+            "限制高消费",
+            "执行标的"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "business_closure",
+          "label": "停业/注销/吊销",
+          "keywords": [
+            "停业",
+            "注销",
+            "吊销",
+            "关闭"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "financing_low",
+          "label": "融资停滞、依赖单一客户",
+          "keywords": [
+            "融资困难",
+            "单一客户",
+            "烧钱",
+            "拖欠供应商"
+          ],
+          "severity": "medium",
+          "weight": 2
+        }
+      ],
+      "positive": [
+        {
+          "id": "stable_growth",
+          "label": "持续经营、业务增长、按时付款",
+          "keywords": [
+            "业务增长",
+            "持续盈利",
+            "稳定经营"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "gsxt",
+        "creditchina",
+        "zxgk",
+        "maimai"
+      ],
+      "interview_questions": [
+        "公司近两年的营收与人员规模变化？",
+        "这个业务线的盈利模式是什么？",
+        "近期是否有组织调整计划？"
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "司法与信用",
+      "weight": 3,
+      "question": "有没有大量劳动争议、合同纠纷或行政处罚？",
+      "signals": [
+        {
+          "id": "labor_lawsuits_high",
+          "label": "劳动争议案件数量偏高",
+          "keywords": [
+            "劳动争议",
+            "劳动仲裁",
+            "追索劳动报酬",
+            "违法解除"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "dishonest",
+          "label": "失信被执行人",
+          "keywords": [
+            "失信被执行人",
+            "老赖"
+          ],
+          "severity": "high",
+          "weight": 5
+        },
+        {
+          "id": "administrative_penalty",
+          "label": "行政处罚（劳动/税务/环保/广告）",
+          "keywords": [
+            "行政处罚",
+            "罚款",
+            "责令整改"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "ip_lawsuits",
+          "label": "知识产权/合同纠纷频发",
+          "keywords": [
+            "知识产权",
+            "侵权",
+            "合同纠纷",
+            "买卖合同纠纷"
+          ],
+          "severity": "low",
+          "weight": 1
+        }
+      ],
+      "positive": [
+        {
+          "id": "clean_record",
+          "label": "公开渠道未检出重大司法与行政处罚",
+          "keywords": [
+            "无诉讼",
+            "无处罚",
+            "信用良好"
+          ],
+          "weight": 1
+        }
+      ],
+      "sources": [
+        "wenshu",
+        "zxgk",
+        "creditchina",
+        "gsxt"
+      ],
+      "interview_questions": [
+        "公司是否有正在进行的劳动争议或重大诉讼？",
+        "社保和工资是否有过集体投诉？"
+      ]
+    },
+    {
+      "id": "culture",
+      "name": "文化与工时",
+      "weight": 4,
+      "title": "口碑与可持续性",
+      "question": "这里的加班、管理、流动率是什么样？",
+      "signals": [
+        {
+          "id": "996",
+          "label": "996/007/大小周",
+          "keywords": [
+            "996",
+            "007",
+            "大小周",
+            "单休",
+            "每月休两天"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "forced_overtime",
+          "label": "强制加班、下班不走",
+          "keywords": [
+            "强制加班",
+            "不准下班",
+            "加班到凌晨",
+            "随叫随到"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "pua",
+          "label": "职场 PUA、辱骂、打压",
+          "keywords": [
+            "pua",
+            "辱骂",
+            "打压",
+            "人身攻击",
+            "羞辱"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "high_turnover",
+          "label": "人员流动率高、频繁招同岗",
+          "keywords": [
+            "流动率高",
+            "离职率高",
+            "半年走一半",
+            "天天招人"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "micromanage",
+          "label": "微观管理、考勤苛刻、罚款文化",
+          "keywords": [
+            "微观管理",
+            "日报周报",
+            "罚款",
+            "监控",
+            "打卡严格"
+          ],
+          "severity": "low",
+          "weight": 1
+        }
+      ],
+      "positive": [
+        {
+          "id": "wlb",
+          "label": "双休、弹性、加班有补偿",
+          "keywords": [
+            "双休",
+            "不加班",
+            "弹性工作",
+            "加班费",
+            "调休"
+          ],
+          "weight": 2
+        },
+        {
+          "id": "good_management",
+          "label": "管理规范、成长空间明确",
+          "keywords": [
+            "管理规范",
+            "晋升透明",
+            "培训体系",
+            "mentor"
+          ],
+          "weight": 1
+        }
+      ],
+      "sources": [
+        "maimai",
+        "kanzhun",
+        "zhihu",
+        "xiaohongshu"
+      ],
+      "interview_questions": [
+        "团队通常几点下班？周末加班频率？",
+        "加班有加班费还是调休？",
+        "团队近一年的离职率？",
+        "新人有带教吗？"
+      ]
+    },
+    {
+      "id": "job_fit",
+      "name": "岗位与描述一致性",
+      "weight": 3,
+      "question": "进去以后做的还是招聘上写的这件事吗？",
+      "signals": [
+        {
+          "id": "bait_and_switch",
+          "label": "面试岗位与招聘岗位不一致",
+          "keywords": [
+            "岗位调整",
+            "先做别的",
+            "轮岗",
+            "储备干部",
+            "招A做B"
+          ],
+          "severity": "medium",
+          "weight": 3
+        },
+        {
+          "id": "outsourced",
+          "label": "实际为外包/派遣/驻场",
+          "keywords": [
+            "外包",
+            "派遣",
+            "驻场",
+            "人力外包",
+            "项目外包"
+          ],
+          "severity": "high",
+          "weight": 3
+        },
+        {
+          "id": "title_inflation",
+          "label": "职级/头衔虚高、管理岗实为执行",
+          "keywords": [
+            "总监",
+            "合伙人",
+            "储备经理",
+            "管培生"
+          ],
+          "severity": "low",
+          "weight": 1
+        },
+        {
+          "id": "unclear_team",
+          "label": "团队、汇报线、考核目标不清",
+          "keywords": [
+            "团队未定",
+            "汇报线不清",
+            "考核未定",
+            "业务刚起步"
+          ],
+          "severity": "medium",
+          "weight": 2
+        }
+      ],
+      "positive": [
+        {
+          "id": "clear_scope",
+          "label": "职责、考核、汇报线清晰",
+          "keywords": [
+            "职责清晰",
+            "考核明确",
+            "汇报线清晰"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "kanzhun",
+        "maimai",
+        "company_career"
+      ],
+      "interview_questions": [
+        "我入职后前三个月的具体目标是什么？",
+        "这个岗位是外包还是直招？",
+        "团队组织架构能否简单画一下？"
+      ]
+    },
+    {
+      "id": "industry",
+      "name": "行业与政策",
+      "weight": 2,
+      "question": "这个行业是在上升、持平还是收缩？",
+      "signals": [
+        {
+          "id": "industry_decline",
+          "label": "行业收缩、监管收紧、需求下降",
+          "keywords": [
+            "行业下行",
+            "监管收紧",
+            "需求下降",
+            "政策风险",
+            "产能过剩"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "policy_risk",
+          "label": "强监管/合规成本上升",
+          "keywords": [
+            "强监管",
+            "合规成本",
+            "牌照",
+            "整改"
+          ],
+          "severity": "medium",
+          "weight": 2
+        }
+      ],
+      "positive": [
+        {
+          "id": "industry_growth",
+          "label": "行业处于增长期、政策支持",
+          "keywords": [
+            "行业增长",
+            "政策支持",
+            "需求旺盛"
+          ],
+          "weight": 1
+        }
+      ],
+      "sources": [
+        "company_career",
+        "mohrss",
+        "sasac"
+      ],
+      "interview_questions": [
+        "公司所在细分行业未来两年的判断？",
+        "监管变化对业务的影响？"
+      ]
+    },
+    {
+      "id": "transparency",
+      "name": "信息透明度",
+      "weight": 2,
+      "question": "能不能找到这家公司的公开、可核验信息？",
+      "signals": [
+        {
+          "id": "no_official_site",
+          "label": "无官网/官网信息长期不更新",
+          "keywords": [
+            "没有官网",
+            "官网打不开",
+            "网站过期"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "anonymous_recruiter",
+          "label": "招聘者身份不明、用私人账号",
+          "keywords": [
+            "私人微信",
+            "个人邮箱",
+            "不透露姓名",
+            "匿名招聘"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "free_email",
+          "label": "使用免费邮箱而非公司域名",
+          "keywords": [
+            "qq.com",
+            "163.com",
+            "gmail.com",
+            "个人邮箱"
+          ],
+          "severity": "low",
+          "weight": 1
+        },
+        {
+          "id": "no_fixed_address",
+          "label": "无固定办公地址/地址与登记不符",
+          "keywords": [
+            "无固定地址",
+            "地址不符",
+            "虚拟办公室",
+            "共享办公"
+          ],
+          "severity": "medium",
+          "weight": 2
+        }
+      ],
+      "positive": [
+        {
+          "id": "transparent",
+          "label": "官网、地址、团队、主体信息完整",
+          "keywords": [
+            "官网完整",
+            "地址明确",
+            "团队介绍"
+          ],
+          "weight": 1
+        }
+      ],
+      "sources": [
+        "gsxt",
+        "company_career"
+      ],
+      "interview_questions": [
+        "公司全称与办公地址是什么？",
+        "能否提供官网与统一社会信用代码？"
+      ]
+    },
+    {
+      "id": "pay_delivery",
+      "name": "薪酬兑现",
+      "weight": 4,
+      "question": "offer 上写的钱，过去真的按口径发了吗？",
+      "signals": [
+        {
+          "id": "bonus_default",
+          "label": "年终奖/提成长期不兑现或打折",
+          "keywords": [
+            "年终奖没发",
+            "奖金打折",
+            "提成不发",
+            "绩效扣光",
+            "画大饼"
+          ],
+          "severity": "medium",
+          "weight": 3
+        },
+        {
+          "id": "raise_promise",
+          "label": "调薪与晋升承诺只有口头、无书面制度",
+          "keywords": [
+            "口头承诺",
+            "说好调薪",
+            "半年调薪",
+            "晋升没影"
+          ],
+          "severity": "medium",
+          "weight": 2
+        },
+        {
+          "id": "commission_clawback",
+          "label": "提成/佣金可被随意追回或扣罚",
+          "keywords": [
+            "提成追回",
+            "扣佣金",
+            "罚款制度",
+            "扣绩效"
+          ],
+          "severity": "medium",
+          "weight": 3
+        }
+      ],
+      "positive": [
+        {
+          "id": "written_comp_plan",
+          "label": "有书面薪酬制度与发放时间表",
+          "keywords": [
+            "薪酬制度",
+            "发放时间",
+            "书面offer",
+            "薪资结构清晰"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "maimai",
+        "kanzhun",
+        "wenshu"
+      ],
+      "interview_questions": [
+        "年终奖的计算口径、历史兑现比例与发放时间？",
+        "提成的确认条件、发放节奏与离职时的结算规则？"
+      ]
+    },
+    {
+      "id": "employment_form",
+      "name": "用工形式",
+      "weight": 3,
+      "question": "我签的是谁？是正式合同、外包还是派遣？试用期合规吗？",
+      "signals": [
+        {
+          "id": "outsourced",
+          "label": "岗位实际为外包/派遣/劳务，与招聘描述不符",
+          "keywords": [
+            "外包",
+            "派遣",
+            "劳务合同",
+            "驻场",
+            "第三方合同"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "probation_abuse",
+          "label": "试用期超长、重复试用或试用期不缴社保",
+          "keywords": [
+            "试用期一年",
+            "试用期不交社保",
+            "延长试用",
+            "两次试用"
+          ],
+          "severity": "high",
+          "weight": 4
+        },
+        {
+          "id": "noncompete_broad",
+          "label": "竞业限制范围过宽且无补偿约定",
+          "keywords": [
+            "竞业限制",
+            "竞业协议",
+            "不给补偿",
+            "离职不能同行"
+          ],
+          "severity": "medium",
+          "weight": 3
+        },
+        {
+          "id": "contract_blank",
+          "label": "空白合同、阴阳合同或强制放弃权利",
+          "keywords": [
+            "空白合同",
+            "阴阳合同",
+            "放弃社保",
+            "自愿放弃"
+          ],
+          "severity": "high",
+          "weight": 5
+        }
+      ],
+      "positive": [
+        {
+          "id": "direct_contract",
+          "label": "与招聘主体直接签劳动合同",
+          "keywords": [
+            "直签",
+            "正式编制",
+            "劳动合同主体一致"
+          ],
+          "weight": 2
+        }
+      ],
+      "sources": [
+        "gsxt",
+        "mohrss",
+        "12333"
+      ],
+      "interview_questions": [
+        "劳动合同的签约主体、期限与试用期分别是？",
+        "岗位是正式编制、外包还是派遣？社保由谁缴？"
+      ]
+    }
+  ],
+  "company_types": {
+    "private": {
+      "name": "私营企业",
+      "extra_checks": [
+        "工商主体与办公地址",
+        "社保缴纳人数与宣称规模",
+        "融资与现金流",
+        "劳动争议记录"
+      ],
+      "must_ask": [
+        "合同主体",
+        "发薪日",
+        "社保基数",
+        "加班补偿"
+      ],
+      "sources": [
+        "gsxt",
+        "wenshu",
+        "maimai"
+      ]
+    },
+    "state_owned": {
+      "name": "国有企业/央企",
+      "extra_checks": [
+        "国资委央企名录或地方国资监管机构",
+        "招聘公告是否为官方发布",
+        "用工身份：正式/劳务派遣/外包",
+        "子公司层级与签约主体"
+      ],
+      "must_ask": [
+        "编制/用工身份",
+        "是否劳务派遣",
+        "薪酬结构",
+        "落户与档案"
+      ],
+      "sources": [
+        "sasac",
+        "iguopin",
+        "gsxt"
+      ]
+    },
+    "foreign": {
+      "name": "外商投资企业",
+      "extra_checks": [
+        "中国境内登记主体与全球总部关系",
+        "岗位是否直招",
+        "英文 JD 与中文 JD 是否一致",
+        "签证/工作许可（如海外岗）"
+      ],
+      "must_ask": [
+        "签约主体",
+        "汇报线",
+        "差旅与调动",
+        "期权/奖金口径"
+      ],
+      "sources": [
+        "gsxt",
+        "linkedin",
+        "glassdoor",
+        "company_career"
+      ]
+    },
+    "joint_venture": {
+      "name": "合资企业",
+      "extra_checks": [
+        "中外股东与持股比例",
+        "实际控制方",
+        "签约主体",
+        "业务独立性"
+      ],
+      "must_ask": [
+        "汇报给哪一方",
+        "考核体系",
+        "裁员时的补偿口径"
+      ],
+      "sources": [
+        "gsxt",
+        "company_career"
+      ]
+    },
+    "public_institution": {
+      "name": "事业单位",
+      "extra_checks": [
+        "招聘公告是否在人社/主管部门官网",
+        "编制/备案制/合同制身份",
+        "考试与政审流程",
+        "服务期与违约金"
+      ],
+      "must_ask": [
+        "用工身份",
+        "服务期",
+        "待遇构成",
+        "职称评定"
+      ],
+      "sources": [
+        "mohrss",
+        "province_hr"
+      ]
+    },
+    "government": {
+      "name": "机关/公务员",
+      "extra_checks": [
+        "招考公告与职位表",
+        "专业目录匹配",
+        "政审与回避",
+        "最低服务年限"
+      ],
+      "must_ask": [
+        "岗位性质",
+        "服务期",
+        "基层锻炼安排"
+      ],
+      "sources": [
+        "scs",
+        "province_hr"
+      ]
+    },
+    "startup": {
+      "name": "创业公司",
+      "extra_checks": [
+        "融资轮次与现金储备",
+        "创始团队背景",
+        "期权条款",
+        "社保与发薪"
+      ],
+      "must_ask": [
+        "现金流可支撑月数",
+        "期权行权与回购",
+        "下一轮融资计划"
+      ],
+      "sources": [
+        "gsxt",
+        "wellfound",
+        "maimai"
+      ]
+    },
+    "factory": {
+      "name": "工厂/制造企业",
+      "extra_checks": [
+        "安全生产记录",
+        "环保处罚",
+        "加班与倒班制度",
+        "社保与工伤",
+        "用工外包比例"
+      ],
+      "must_ask": [
+        "班制",
+        "加班费",
+        "住宿与餐补",
+        "工伤处理"
+      ],
+      "sources": [
+        "gsxt",
+        "creditchina",
+        "12333"
+      ]
+    },
+    "platform": {
+      "name": "平台用工",
+      "extra_checks": [
+        "劳动关系认定",
+        "社保与商保",
+        "算法考核规则",
+        "申诉渠道"
+      ],
+      "must_ask": [
+        "合同类型",
+        "保险",
+        "考核与扣款",
+        "申诉流程"
+      ],
+      "sources": [
+        "12333",
+        "mohrss"
+      ]
+    },
+    "school": {
+      "name": "学校/教育机构",
+      "extra_checks": [
+        "办学许可",
+        "教师资格要求",
+        "编制/合同制",
+        "招生与收费合规"
+      ],
+      "must_ask": [
+        "岗位性质",
+        "课时与坐班",
+        "寒暑假安排",
+        "社保"
+      ],
+      "sources": [
+        "moe",
+        "gsxt",
+        "province_hr"
+      ]
+    },
+    "hospital": {
+      "name": "医院/医疗机构",
+      "extra_checks": [
+        "医疗机构执业许可",
+        "医师/护士执业资质",
+        "编制/备案制/合同制",
+        "规培与值班"
+      ],
+      "must_ask": [
+        "用工身份",
+        "值班频率",
+        "科研要求",
+        "编制考试"
+      ],
+      "sources": [
+        "nhc",
+        "province_hr",
+        "gsxt"
+      ]
+    },
+    "bank": {
+      "name": "银行/金融机构",
+      "extra_checks": [
+        "金融许可证",
+        "岗位为正式/派遣/外包",
+        "业绩考核与合规",
+        "薪酬递延"
+      ],
+      "must_ask": [
+        "用工身份",
+        "业绩指标",
+        "轮岗与调岗",
+        "薪酬结构"
+      ],
+      "sources": [
+        "gsxt",
+        "company_career",
+        "creditchina"
+      ]
+    },
+    "ngo": {
+      "name": "社会组织/NGO",
+      "extra_checks": [
+        "登记证书与业务范围",
+        "资金来源",
+        "项目周期与续约",
+        "社保"
+      ],
+      "must_ask": [
+        "项目周期",
+        "续约机制",
+        "社保与差旅"
+      ],
+      "sources": [
+        "gsxt",
+        "creditchina"
+      ]
+    },
+    "unknown": {
+      "name": "类型未判定",
+      "extra_checks": [
+        "先确认主体全称与统一社会信用代码",
+        "再按实际类型补充核查"
+      ],
+      "must_ask": [
+        "公司全称",
+        "签约主体",
+        "办公地址"
+      ],
+      "sources": [
+        "gsxt"
+      ]
+    }
+  }
+}

@@ -1,0 +1,860 @@
+{
+  "generated": "2026-12-01",
+  "note": "网申字段字典与平台提示。字段标签以页面实际 DOM 为准，本表用于生成填写计划与匹配别名，不保证任何平台的可自动化程度。v1.1 增补在职信息、项目经历、语言水平与两类敏感字段。",
+  "submission_policy": [
+    "任何 '提交/投递/确认/同意' 的最终动作，必须由用户在看到完整填写摘要后明确确认，Agent 不得代点。",
+    "验证码、短信码、人脸识别、电子签名、背景调查授权：一律暂停，交给用户本人完成。",
+    "身份证号、户口、详细住址、婚育、政治面貌、健康、家庭、银行账户、薪资流水属于敏感字段，默认留空并逐项征得同意。",
+    "不要保存用户密码；不要让用户把密码发到对话里；登录由用户自己完成。",
+    "不要为绕过反爬、验证码或频率限制而使用代理池、打码平台或批量请求。",
+    "投递前核对岗位仍在招、公司主体与官网一致、薪资与地点与沟通一致；截图留存。"
+  ],
+  "sensitive_keys": [
+    "id_number",
+    "hukou",
+    "address",
+    "political_status",
+    "marital_status",
+    "health",
+    "family",
+    "ethnicity",
+    "religion",
+    "bank_account",
+    "salary_proof",
+    "photo",
+    "emergency_contact",
+    "current_salary",
+    "criminal_record"
+  ],
+  "fields": [
+    {
+      "key": "name",
+      "label": "姓名",
+      "type": "text",
+      "source": "basic.name",
+      "aliases": [
+        "姓名",
+        "name",
+        "中文姓名",
+        "full name",
+        "真实姓名"
+      ]
+    },
+    {
+      "key": "gender",
+      "label": "性别",
+      "type": "select",
+      "source": "basic.gender",
+      "aliases": [
+        "性别",
+        "gender",
+        "sex"
+      ]
+    },
+    {
+      "key": "birthday",
+      "label": "出生日期",
+      "type": "date",
+      "source": "basic.birthday",
+      "aliases": [
+        "出生日期",
+        "生日",
+        "date of birth",
+        "dob",
+        "出生年月"
+      ]
+    },
+    {
+      "key": "ethnicity",
+      "label": "民族",
+      "type": "text",
+      "source": "basic.ethnicity",
+      "sensitive": true,
+      "aliases": [
+        "民族",
+        "ethnicity",
+        "ethnic group"
+      ]
+    },
+    {
+      "key": "phone",
+      "label": "手机",
+      "type": "tel",
+      "source": "basic.phone",
+      "aliases": [
+        "手机",
+        "手机号",
+        "联系电话",
+        "phone",
+        "mobile",
+        "telephone"
+      ]
+    },
+    {
+      "key": "email",
+      "label": "邮箱",
+      "type": "email",
+      "source": "basic.email",
+      "aliases": [
+        "邮箱",
+        "电子邮箱",
+        "email",
+        "e-mail",
+        "邮箱地址"
+      ]
+    },
+    {
+      "key": "city",
+      "label": "现居城市",
+      "type": "text",
+      "source": "basic.city",
+      "aliases": [
+        "现居城市",
+        "所在城市",
+        "当前城市",
+        "current city",
+        "location"
+      ]
+    },
+    {
+      "key": "hukou",
+      "label": "户籍所在地",
+      "type": "text",
+      "source": "basic.hukou",
+      "sensitive": true,
+      "aliases": [
+        "户籍",
+        "户口",
+        "户籍所在地",
+        "hukou",
+        "household registration"
+      ]
+    },
+    {
+      "key": "address",
+      "label": "详细住址",
+      "type": "text",
+      "source": "basic.address",
+      "sensitive": true,
+      "aliases": [
+        "地址",
+        "住址",
+        "详细地址",
+        "address",
+        "现居住地址"
+      ]
+    },
+    {
+      "key": "political_status",
+      "label": "政治面貌",
+      "type": "select",
+      "source": "basic.political_status",
+      "sensitive": true,
+      "aliases": [
+        "政治面貌",
+        "political status",
+        "党员"
+      ]
+    },
+    {
+      "key": "marital_status",
+      "label": "婚姻状况",
+      "type": "select",
+      "source": "basic.marital_status",
+      "sensitive": true,
+      "aliases": [
+        "婚姻状况",
+        "婚否",
+        "marital status"
+      ]
+    },
+    {
+      "key": "id_number",
+      "label": "身份证号",
+      "type": "text",
+      "source": "basic.id_number",
+      "sensitive": true,
+      "aliases": [
+        "身份证",
+        "身份证号",
+        "证件号码",
+        "id number",
+        "id card"
+      ]
+    },
+    {
+      "key": "nationality",
+      "label": "国籍",
+      "type": "select",
+      "source": "basic.nationality",
+      "aliases": [
+        "国籍",
+        "nationality"
+      ]
+    },
+    {
+      "key": "target_title",
+      "label": "意向岗位",
+      "type": "text",
+      "source": "job_search.target_titles",
+      "aliases": [
+        "意向岗位",
+        "应聘职位",
+        "求职意向",
+        "position",
+        "job title"
+      ]
+    },
+    {
+      "key": "expected_city",
+      "label": "期望城市",
+      "type": "text",
+      "source": "job_search.locations",
+      "aliases": [
+        "期望城市",
+        "意向城市",
+        "工作地点",
+        "preferred location"
+      ]
+    },
+    {
+      "key": "expected_salary",
+      "label": "期望薪资",
+      "type": "text",
+      "source": "job_search.salary_min/salary_max",
+      "aliases": [
+        "期望薪资",
+        "期望月薪",
+        "薪资要求",
+        "expected salary",
+        "salary expectation"
+      ]
+    },
+    {
+      "key": "availability",
+      "label": "到岗时间",
+      "type": "text",
+      "source": "job_search.availability",
+      "aliases": [
+        "到岗时间",
+        "可入职时间",
+        "最快到岗",
+        "available from",
+        "notice period"
+      ]
+    },
+    {
+      "key": "job_type",
+      "label": "求职类型",
+      "type": "select",
+      "source": "job_search.type",
+      "aliases": [
+        "求职类型",
+        "工作性质",
+        "job type",
+        "employment type"
+      ]
+    },
+    {
+      "key": "school",
+      "label": "毕业院校",
+      "type": "text",
+      "source": "education[0].school",
+      "aliases": [
+        "学校",
+        "毕业院校",
+        "院校",
+        "school",
+        "university"
+      ]
+    },
+    {
+      "key": "major",
+      "label": "专业",
+      "type": "text",
+      "source": "education[0].major",
+      "aliases": [
+        "专业",
+        "所学专业",
+        "major",
+        "field of study"
+      ]
+    },
+    {
+      "key": "degree",
+      "label": "学历",
+      "type": "select",
+      "source": "education[0].degree",
+      "aliases": [
+        "学历",
+        "最高学历",
+        "degree",
+        "education level"
+      ]
+    },
+    {
+      "key": "education_start",
+      "label": "入学时间",
+      "type": "date",
+      "source": "education[0].start",
+      "aliases": [
+        "入学时间",
+        "education start",
+        "enrollment date"
+      ]
+    },
+    {
+      "key": "education_end",
+      "label": "毕业时间",
+      "type": "date",
+      "source": "education[0].end",
+      "aliases": [
+        "毕业时间",
+        "预计毕业时间",
+        "graduation date"
+      ]
+    },
+    {
+      "key": "gpa",
+      "label": "GPA/成绩",
+      "type": "text",
+      "source": "education[0].gpa",
+      "aliases": [
+        "gpa",
+        "绩点",
+        "平均分",
+        "成绩排名"
+      ]
+    },
+    {
+      "key": "company",
+      "label": "公司名称",
+      "type": "text",
+      "source": "experiences[0].company",
+      "aliases": [
+        "公司",
+        "单位",
+        "公司名称",
+        "employer",
+        "company"
+      ]
+    },
+    {
+      "key": "work_title",
+      "label": "职位",
+      "type": "text",
+      "source": "experiences[0].title",
+      "aliases": [
+        "职位",
+        "岗位",
+        "职务",
+        "job title",
+        "position"
+      ]
+    },
+    {
+      "key": "work_start",
+      "label": "工作开始时间",
+      "type": "date",
+      "source": "experiences[0].start",
+      "aliases": [
+        "入职时间",
+        "工作开始时间",
+        "employment start",
+        "work start"
+      ]
+    },
+    {
+      "key": "work_end",
+      "label": "工作结束时间",
+      "type": "date",
+      "source": "experiences[0].end",
+      "aliases": [
+        "离职时间",
+        "工作结束时间",
+        "employment end",
+        "work end"
+      ]
+    },
+    {
+      "key": "work_desc",
+      "label": "工作描述",
+      "type": "textarea",
+      "source": "experiences[0].responsibilities",
+      "aliases": [
+        "工作描述",
+        "工作内容",
+        "职责描述",
+        "job description",
+        "responsibilities"
+      ]
+    },
+    {
+      "key": "skills",
+      "label": "技能",
+      "type": "textarea",
+      "source": "skills",
+      "aliases": [
+        "技能",
+        "专业技能",
+        "skills",
+        "competencies"
+      ]
+    },
+    {
+      "key": "certificates",
+      "label": "证书",
+      "type": "textarea",
+      "source": "skills.certificates",
+      "aliases": [
+        "证书",
+        "资格证书",
+        "certifications",
+        "licenses"
+      ]
+    },
+    {
+      "key": "languages",
+      "label": "语言能力",
+      "type": "textarea",
+      "source": "skills.languages",
+      "aliases": [
+        "语言能力",
+        "外语水平",
+        "languages"
+      ]
+    },
+    {
+      "key": "self_evaluation",
+      "label": "自我评价",
+      "type": "textarea",
+      "source": "self_pr.strengths",
+      "aliases": [
+        "自我评价",
+        "自我介绍",
+        "个人评价",
+        "self evaluation",
+        "summary"
+      ]
+    },
+    {
+      "key": "career_goal",
+      "label": "职业目标",
+      "type": "textarea",
+      "source": "self_pr.career_goal",
+      "aliases": [
+        "职业目标",
+        "职业规划",
+        "career goal",
+        "career objective"
+      ]
+    },
+    {
+      "key": "resume_file",
+      "label": "简历附件",
+      "type": "file",
+      "source": "resume.path",
+      "aliases": [
+        "简历",
+        "附件",
+        "上传简历",
+        "resume",
+        "cv",
+        "attachment"
+      ]
+    },
+    {
+      "key": "cover_letter",
+      "label": "求职信",
+      "type": "textarea",
+      "source": "resume.cover_letter",
+      "aliases": [
+        "求职信",
+        "自荐信",
+        "cover letter"
+      ]
+    },
+    {
+      "key": "portfolio",
+      "label": "作品集/主页",
+      "type": "url",
+      "source": "links.portfolio",
+      "aliases": [
+        "作品集",
+        "个人主页",
+        "github",
+        "portfolio",
+        "website"
+      ]
+    },
+    {
+      "key": "referral",
+      "label": "内推码/推荐人",
+      "type": "text",
+      "source": "job_search.referral",
+      "aliases": [
+        "内推",
+        "内推码",
+        "推荐人",
+        "referral"
+      ]
+    },
+    {
+      "key": "source_channel",
+      "label": "招聘信息来源",
+      "type": "select",
+      "source": "job_search.channel",
+      "aliases": [
+        "获知渠道",
+        "招聘信息渠道",
+        "how did you hear"
+      ]
+    },
+    {
+      "key": "wechat",
+      "label": "微信号",
+      "type": "text",
+      "source": "",
+      "aliases": [
+        "微信号",
+        "微信",
+        "wechat",
+        "wechat id"
+      ]
+    },
+    {
+      "key": "current_company",
+      "label": "当前公司",
+      "type": "text",
+      "source": "experiences[0].company",
+      "aliases": [
+        "当前公司",
+        "现任公司",
+        "current company",
+        "present employer"
+      ]
+    },
+    {
+      "key": "current_title",
+      "label": "当前职位",
+      "type": "text",
+      "source": "experiences[0].title",
+      "aliases": [
+        "当前职位",
+        "现任职位",
+        "current title",
+        "present position"
+      ]
+    },
+    {
+      "key": "notice_period",
+      "label": "离职通知期",
+      "type": "text",
+      "source": "job_search.availability",
+      "aliases": [
+        "离职通知期",
+        "通知期",
+        "交接期",
+        "notice period"
+      ]
+    },
+    {
+      "key": "project_experience",
+      "label": "项目经历",
+      "type": "textarea",
+      "source": "projects",
+      "aliases": [
+        "项目经历",
+        "项目经验",
+        "project experience",
+        "projects"
+      ]
+    },
+    {
+      "key": "current_salary",
+      "label": "当前薪资",
+      "type": "text",
+      "source": "",
+      "aliases": [
+        "当前薪资",
+        "现有薪资",
+        "current salary",
+        "present salary"
+      ]
+    },
+    {
+      "key": "criminal_record",
+      "label": "无犯罪记录证明",
+      "type": "file",
+      "source": "",
+      "aliases": [
+        "无犯罪记录",
+        "无犯罪记录证明",
+        "criminal record certificate",
+        "police clearance"
+      ]
+    }
+  ],
+  "platforms": {
+    "beisen": {
+      "name": "北森 iTalent",
+      "scope": [
+        "campus",
+        "social"
+      ],
+      "notes": [
+        "校招常见，字段多、分步保存",
+        "简历解析会覆盖已填内容，解析后逐项复核",
+        "教育经历可能要求从高中填起，按页面提示"
+      ],
+      "quirks": [
+        "日期选择器常需手动选择年月",
+        "下拉框为自定义组件，需点击后选文本",
+        "附件大小与格式限制以页面为准"
+      ]
+    },
+    "moka": {
+      "name": "Moka",
+      "scope": [
+        "campus",
+        "social"
+      ],
+      "notes": [
+        "简历解析质量较高，但仍需核对教育与时间线",
+        "支持多段经历，按时间倒序填写"
+      ],
+      "quirks": [
+        "自动保存，切页前确认已保存",
+        "部分字段为必填但无星号"
+      ]
+    },
+    "dayee": {
+      "name": "大易 Dayee",
+      "scope": [
+        "campus",
+        "social"
+      ],
+      "notes": [
+        "银行、国企常用，表单长",
+        "可能要求上传成绩单、四六级、身份证等附件"
+      ],
+      "quirks": [
+        "分页较多，注意每页保存",
+        "部分岗位需选择具体分支机构"
+      ]
+    },
+    "zhaopin": {
+      "name": "智联招聘站内投递",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "notes": [
+        "平台简历会随投递发送，先更新平台在线简历",
+        "注意 '代招' 与派遣标注"
+      ],
+      "quirks": [
+        "一键投递会使用平台默认简历，投前预览"
+      ]
+    },
+    "51job": {
+      "name": "前程无忧站内投递",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "notes": [
+        "外企岗位多，英文简历字段可能需要单独填写"
+      ],
+      "quirks": [
+        "投递后可在 '已申请职位' 查看状态"
+      ]
+    },
+    "liepin": {
+      "name": "猎聘站内投递",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "猎头职位与直招职位混杂，投前确认"
+      ],
+      "quirks": [
+        "猎头可能电话沟通后再要简历，注意隐私"
+      ]
+    },
+    "boss": {
+      "name": "BOSS直聘站内沟通",
+      "scope": [
+        "social",
+        "campus",
+        "intern"
+      ],
+      "notes": [
+        "以聊天为主，简历附件可选",
+        "先问清岗位是否在招、薪资结构、社保"
+      ],
+      "quirks": [
+        "聊天窗口与简历页分离，发送前预览"
+      ]
+    },
+    "workday": {
+      "name": "Workday",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "notes": [
+        "外企常用，英文界面",
+        "需要创建账号，密码由用户本人设置",
+        "工作经历需逐段添加，日期精确到月"
+      ],
+      "quirks": [
+        "时区与日期格式",
+        "附件解析后需手动映射字段",
+        "部分公司要求填写薪资期望与签证状态"
+      ]
+    },
+    "taleo": {
+      "name": "Oracle Taleo",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "老牌外企系统，表单冗长",
+        "可能需要重复上传简历并手工填写"
+      ],
+      "quirks": [
+        "会话超时较短",
+        "下拉选项多，注意别选错"
+      ]
+    },
+    "successfactors": {
+      "name": "SAP SuccessFactors",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "跨国企业常用",
+        "账号可能全球通用"
+      ],
+      "quirks": [
+        "字段名称因公司配置差异大",
+        "附件格式限制严格"
+      ]
+    },
+    "greenhouse": {
+      "name": "Greenhouse",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "notes": [
+        "科技公司常用，表单简洁",
+        "常要求 LinkedIn/作品集链接"
+      ],
+      "quirks": [
+        "自定义问题较多",
+        "提交后会收到确认邮件"
+      ]
+    },
+    "lever": {
+      "name": "Lever",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "创业公司与外企常用",
+        "支持简历解析"
+      ],
+      "quirks": [
+        "部分岗位要求覆盖信",
+        "提交前可预览"
+      ]
+    },
+    "icims": {
+      "name": "iCIMS",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "大型企业常用",
+        "账号体系独立"
+      ],
+      "quirks": [
+        "多步骤表单",
+        "可能要求签署授权"
+      ]
+    },
+    "smartrecruiters": {
+      "name": "SmartRecruiters",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "外企常用",
+        "界面较简洁"
+      ],
+      "quirks": [
+        "简历解析后仍需核对"
+      ]
+    },
+    "feishu": {
+      "name": "飞书招聘",
+      "scope": [
+        "campus",
+        "social"
+      ],
+      "notes": [
+        "简历解析会保留原格式，但需核对时间线与学历",
+        "多岗位投递会共享同一份档案，改简历前确认不会覆盖其他投递"
+      ],
+      "quirks": [
+        "部分企业开启了内推码必填",
+        "附件上传后仍需手动关联到岗位"
+      ]
+    },
+    "jobvite": {
+      "name": "Jobvite",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "英文表单字段较多，注意姓名顺序与地址格式",
+        "保存草稿需要账号，投递前先注册"
+      ],
+      "quirks": [
+        "部分字段带自动补全，需回读确认",
+        "EEO 问卷可拒绝回答"
+      ]
+    },
+    "recruitee": {
+      "name": "Recruitee",
+      "scope": [
+        "campus",
+        "social"
+      ],
+      "notes": [
+        "表单较短，但来源渠道字段常为必填",
+        "支持上传多份附件，注意文件命名"
+      ],
+      "quirks": [
+        "GDPR 同意项默认未勾选",
+        "提交后难以修改，先回读"
+      ]
+    },
+    "bamboohr": {
+      "name": "BambooHR",
+      "scope": [
+        "social"
+      ],
+      "notes": [
+        "字段命名偏美式，需按别名匹配",
+        "薪资期望常要求数字，填写口径要统一"
+      ],
+      "quirks": [
+        "州/省字段对国内地址不友好",
+        "附件大小限制较严"
+      ]
+    }
+  }
+}

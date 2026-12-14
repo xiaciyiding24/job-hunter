@@ -1,0 +1,623 @@
+{
+  "generated": "2026-12-01",
+  "note": "平台入口与检索模板会随站点改版变化，使用前先打开首页确认；本表不承诺任何平台的接口可用性或抓取权限。v1.1 增补基层岗位、选调生、线下双选会与国际渠道。",
+  "platforms": [
+    {
+      "id": "boss",
+      "name": "BOSS直聘",
+      "category": "招聘平台",
+      "scope": [
+        "social",
+        "campus",
+        "intern"
+      ],
+      "base": "https://www.zhipin.com",
+      "search": "https://www.zhipin.com/web/geek/job?query={query}",
+      "access": "登录 + 验证码；反爬严格",
+      "best_for": "社招、互联网与中小企业直聊，响应快",
+      "tips": "先看 HR 是否实名与最近活跃；'急招/长期招聘'要问清编制与预算"
+    },
+    {
+      "id": "zhaopin",
+      "name": "智联招聘",
+      "category": "招聘平台",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://www.zhaopin.com",
+      "search": "https://sou.zhaopin.com/?kw={query}",
+      "access": "登录后可见更多",
+      "best_for": "传统行业、国企子公司、职能岗位",
+      "tips": "同一岗位多渠道比价；注意 '代招' 与派遣"
+    },
+    {
+      "id": "51job",
+      "name": "前程无忧",
+      "category": "招聘平台",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://www.51job.com",
+      "search": "https://we.51job.com/pc/search?keyword={query}",
+      "access": "登录 + 验证码",
+      "best_for": "外企、制造业、职能岗",
+      "tips": "外企岗位常同时挂在官网，优先官网核对主体"
+    },
+    {
+      "id": "liepin",
+      "name": "猎聘",
+      "category": "招聘平台",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.liepin.com",
+      "search": "https://www.liepin.com/zhaopin/?key={query}",
+      "access": "登录",
+      "best_for": "中高端社招、猎头职位",
+      "tips": "猎头职位要确认是否独家、是否收费；正规猎头向企业收费"
+    },
+    {
+      "id": "lagou",
+      "name": "拉勾",
+      "category": "招聘平台",
+      "scope": [
+        "social",
+        "intern"
+      ],
+      "base": "https://www.lagou.com",
+      "search": "https://www.lagou.com/wn/jobs?kd={query}",
+      "access": "登录",
+      "best_for": "互联网技术、产品、运营",
+      "tips": "创业公司多，重点核查融资与社保"
+    },
+    {
+      "id": "maimai",
+      "name": "脉脉",
+      "category": "职场社区",
+      "scope": [
+        "social"
+      ],
+      "base": "https://maimai.cn",
+      "search": "站内搜索公司名 + 岗位/口碑",
+      "access": "登录；部分内容需认证",
+      "best_for": "在职员工口碑、内推、公司动态",
+      "tips": "匿名爆料需交叉验证，不作唯一证据"
+    },
+    {
+      "id": "shixiseng",
+      "name": "实习僧",
+      "category": "招聘平台",
+      "scope": [
+        "intern",
+        "campus"
+      ],
+      "base": "https://www.shixiseng.com",
+      "search": "https://www.shixiseng.com/interns?keyword={query}",
+      "access": "登录",
+      "best_for": "实习、校招提前批",
+      "tips": "确认实习协议、转正条件与实习证明"
+    },
+    {
+      "id": "nowcoder",
+      "name": "牛客网",
+      "category": "求职社区",
+      "scope": [
+        "campus",
+        "intern"
+      ],
+      "base": "https://www.nowcoder.com",
+      "search": "站内搜岗位/公司 + 面经",
+      "access": "登录",
+      "best_for": "校招笔试面经、内推码、岗位汇总",
+      "tips": "面经只作准备参考，题目以当年实际为准"
+    },
+    {
+      "id": "yingjiesheng",
+      "name": "应届生求职网",
+      "category": "招聘平台",
+      "scope": [
+        "campus",
+        "intern"
+      ],
+      "base": "https://www.yingjiesheng.com",
+      "search": "站内按城市/行业/宣讲会筛选",
+      "access": "公开为主",
+      "best_for": "校招宣讲会、网申截止日期汇总",
+      "tips": "截止日期以企业官网为准"
+    },
+    {
+      "id": "kanzhun",
+      "name": "看准网",
+      "category": "职场社区",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.kanzhun.com",
+      "search": "站内搜公司名",
+      "access": "部分需登录",
+      "best_for": "面试评价、公司点评",
+      "tips": "点评样本偏差大，按主题看重复出现的信号"
+    },
+    {
+      "id": "jobui",
+      "name": "职友集",
+      "category": "职场数据",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://www.jobui.com",
+      "search": "站内搜公司名/职位名",
+      "access": "公开为主",
+      "best_for": "薪资分布、招聘趋势的粗参考",
+      "tips": "聚合数据可能滞后，需与招聘页交叉"
+    },
+    {
+      "id": "iguopin",
+      "name": "国聘",
+      "category": "国企央企",
+      "scope": [
+        "campus",
+        "social"
+      ],
+      "base": "https://www.iguopin.com",
+      "search": "站内按央企/地方国企/岗位筛选",
+      "access": "登录",
+      "best_for": "央企、国企、事业单位公开招聘",
+      "tips": "国聘为聚合入口，最终以企业官网公告为准"
+    },
+    {
+      "id": "sasac",
+      "name": "国务院国资委",
+      "category": "国企央企",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "http://www.sasac.gov.cn",
+      "search": "站内搜 '招聘' / 央企名录",
+      "access": "公开",
+      "best_for": "核实央企身份与集团招聘公告",
+      "tips": "央企子公司/孙公司需逐层核主体"
+    },
+    {
+      "id": "scs",
+      "name": "国家公务员局",
+      "category": "公务员",
+      "scope": [
+        "public_sector"
+      ],
+      "base": "https://www.scs.gov.cn",
+      "search": "年度考试录用公务员专题",
+      "access": "公开",
+      "best_for": "国考公告、职位表、报名入口",
+      "tips": "职位表以当年官方 Excel 为准；专业目录按招录单位口径"
+    },
+    {
+      "id": "mohrss",
+      "name": "人力资源和社会保障部",
+      "category": "公共就业",
+      "scope": [
+        "public_sector",
+        "social"
+      ],
+      "base": "http://www.mohrss.gov.cn",
+      "search": "站内搜 '事业单位公开招聘' / '三支一扶'",
+      "access": "公开",
+      "best_for": "全国事业单位、三支一扶、就业政策",
+      "tips": "各省公告在省人社厅官网，不在部委站内"
+    },
+    {
+      "id": "job_mohrss",
+      "name": "中国公共招聘网",
+      "category": "公共就业",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://job.mohrss.gov.cn",
+      "search": "站内按地区/行业/岗位筛选",
+      "access": "公开为主",
+      "best_for": "公共就业服务、国企与事业单位岗位",
+      "tips": "岗位更新频率不一，需电话确认"
+    },
+    {
+      "id": "81rc",
+      "name": "军队人才网",
+      "category": "军队文职",
+      "scope": [
+        "public_sector"
+      ],
+      "base": "http://81rc.81.cn",
+      "search": "年度军队文职人员招考专题",
+      "access": "公开",
+      "best_for": "军队文职公告、岗位计划、报名",
+      "tips": "体检、政审与回避制度要求严格，提前核对"
+    },
+    {
+      "id": "chsi",
+      "name": "学信网",
+      "category": "学历核验",
+      "scope": [
+        "verification"
+      ],
+      "base": "https://www.chsi.com.cn",
+      "search": "学籍/学历在线验证报告",
+      "access": "本人实名",
+      "best_for": "学历学籍验证、在线验证报告",
+      "tips": "企业背调常要求有效期内的验证报告"
+    },
+    {
+      "id": "gsxt",
+      "name": "国家企业信用信息公示系统",
+      "category": "工商核验",
+      "scope": [
+        "verification"
+      ],
+      "base": "https://www.gsxt.gov.cn",
+      "search": "按公司全称/统一社会信用代码查询",
+      "access": "公开；可能有验证码",
+      "best_for": "主体存续、注册资本、股东、行政处罚、经营异常",
+      "tips": "以全称查询，注意分公司与子公司是不同主体"
+    },
+    {
+      "id": "creditchina",
+      "name": "信用中国",
+      "category": "信用核验",
+      "scope": [
+        "verification"
+      ],
+      "base": "https://www.creditchina.gov.cn",
+      "search": "按主体名称查询失信/处罚",
+      "access": "公开",
+      "best_for": "失信被执行人、重大税收违法、行政处罚",
+      "tips": "同名主体多，必须核对统一社会信用代码"
+    },
+    {
+      "id": "wenshu",
+      "name": "中国裁判文书网",
+      "category": "司法核验",
+      "scope": [
+        "verification"
+      ],
+      "base": "https://wenshu.court.gov.cn",
+      "search": "按公司名 + 劳动争议/合同纠纷",
+      "access": "公开；部分文书不公开",
+      "best_for": "劳动争议、合同纠纷、知识产权诉讼",
+      "tips": "查不到不等于没有；调解结案通常无公开文书"
+    },
+    {
+      "id": "zxgk",
+      "name": "中国执行信息公开网",
+      "category": "司法核验",
+      "scope": [
+        "verification"
+      ],
+      "base": "http://zxgk.court.gov.cn",
+      "search": "按公司名/法定代表人查询执行与失信",
+      "access": "公开",
+      "best_for": "被执行人、失信被执行人、限高",
+      "tips": "区分公司被执行与法定代表人个人被执行"
+    },
+    {
+      "id": "12333",
+      "name": "12333 人社服务",
+      "category": "权益咨询",
+      "scope": [
+        "verification"
+      ],
+      "base": "各地 12333 热线/小程序",
+      "search": "劳动保障监察、社保、合同咨询",
+      "access": "电话/线上",
+      "best_for": "社保缴纳、欠薪、劳动合同咨询与投诉",
+      "tips": "保留合同、工资流水、考勤记录再咨询"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "category": "国际招聘",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://www.linkedin.com/jobs/",
+      "search": "关键词 + 地点 + 经验级别",
+      "access": "登录；部分功能受限",
+      "best_for": "外企、海外岗位、猎头触达",
+      "tips": "用英文关键词；核对招聘者与公司主页域名"
+    },
+    {
+      "id": "indeed",
+      "name": "Indeed",
+      "category": "国际招聘",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://www.indeed.com",
+      "search": "关键词 + location",
+      "access": "公开检索",
+      "best_for": "海外本地岗位聚合",
+      "tips": "聚合站可能有过期岗位，回到公司官网确认"
+    },
+    {
+      "id": "glassdoor",
+      "name": "Glassdoor",
+      "category": "国际社区",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.glassdoor.com",
+      "search": "公司名 + reviews/salaries/interviews",
+      "access": "部分需登录",
+      "best_for": "外企口碑、面试体验、薪资",
+      "tips": "样本以欧美为主，地区差异大"
+    },
+    {
+      "id": "handshake",
+      "name": "Handshake",
+      "category": "校园招聘",
+      "scope": [
+        "campus",
+        "intern"
+      ],
+      "base": "https://joinhandshake.com",
+      "search": "按学校账号登录后筛选",
+      "access": "需学校合作账号",
+      "best_for": "北美高校校招",
+      "tips": "适合在读学生，毕业后权限可能失效"
+    },
+    {
+      "id": "wellfound",
+      "name": "Wellfound",
+      "category": "国际招聘",
+      "scope": [
+        "social"
+      ],
+      "base": "https://wellfound.com/jobs",
+      "search": "角色 + 地点 + 远程",
+      "access": "公开检索",
+      "best_for": "初创公司、海外远程",
+      "tips": "创业公司风险高，重点核查融资与发薪主体"
+    },
+    {
+      "id": "wttj",
+      "name": "Welcome to the Jungle",
+      "category": "国际招聘",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.welcometothejungle.com/en/jobs",
+      "search": "关键词 + 城市",
+      "access": "公开检索",
+      "best_for": "欧洲市场、科技公司",
+      "tips": "注意签证与语言要求"
+    },
+    {
+      "id": "levels",
+      "name": "Levels.fyi",
+      "category": "薪酬数据",
+      "scope": [
+        "verification"
+      ],
+      "base": "https://www.levels.fyi",
+      "search": "公司 + 职级 + 地区",
+      "access": "公开为主",
+      "best_for": "科技公司总包结构参考",
+      "tips": "自报数据有偏差，只作区间参考"
+    },
+    {
+      "id": "michaelpage",
+      "name": "Michael Page",
+      "category": "猎头",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.michaelpage.com.cn",
+      "search": "按职能/行业浏览",
+      "access": "公开",
+      "best_for": "外企中高端岗位",
+      "tips": "正规猎头不向候选人收费"
+    },
+    {
+      "id": "robertwalters",
+      "name": "Robert Walters",
+      "category": "猎头",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.robertwalters.cn",
+      "search": "按职能浏览",
+      "access": "公开",
+      "best_for": "外企、金融与法务岗位",
+      "tips": "确认推荐的是直招还是派遣"
+    },
+    {
+      "id": "hays",
+      "name": "Hays",
+      "category": "猎头",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.hays.cn",
+      "search": "按职能浏览",
+      "access": "公开",
+      "best_for": "工程、财务、IT 外企岗位",
+      "tips": "面试前问清雇主主体"
+    },
+    {
+      "id": "randstad",
+      "name": "Randstad",
+      "category": "猎头",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.randstad.cn",
+      "search": "按职能浏览",
+      "access": "公开",
+      "best_for": "外企与制造业岗位",
+      "tips": "注意外包/派遣合同主体"
+    },
+    {
+      "id": "campus_board",
+      "name": "高校就业信息网",
+      "category": "校园招聘",
+      "scope": [
+        "campus",
+        "intern"
+      ],
+      "base": "各高校就业指导中心官网",
+      "search": "按学校就业网 + 宣讲会/招聘会",
+      "access": "部分需校内账号",
+      "best_for": "本校专属校招、宣讲会、选调通知",
+      "tips": "辅导员与就业办是最快的内部信息源"
+    },
+    {
+      "id": "province_hr",
+      "name": "各省人社厅/人事考试网",
+      "category": "公共部门",
+      "scope": [
+        "public_sector"
+      ],
+      "base": "各省人社厅官网（如 'XX省人力资源和社会保障厅'）",
+      "search": "站内搜 '事业单位公开招聘' / '公务员考试' / '三支一扶'",
+      "access": "公开",
+      "best_for": "省考、事业单位、选调、基层项目",
+      "tips": "认准 gov.cn 域名，别信商业培训站的 '内部名额'"
+    },
+    {
+      "id": "company_career",
+      "name": "企业官网招聘页",
+      "category": "官方直招",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "公司官网 /careers /join /zhaopin 栏目",
+      "search": "公司名 + 招聘/careers",
+      "access": "公开",
+      "best_for": "核实岗位真实性、主体与投递入口",
+      "tips": "第三方平台岗位与官网不一致时，以官网为准"
+    },
+    {
+      "id": "dajie",
+      "name": "大街网",
+      "category": "职场社区",
+      "scope": [
+        "social",
+        "campus"
+      ],
+      "base": "https://www.dajie.com",
+      "search": "站内搜索：{query}",
+      "access": "公开；部分功能需登录",
+      "best_for": "校招与初级岗位、企业宣讲信息",
+      "tips": "信息更新不如头部平台，投递前到企业官网核对岗位是否仍在招"
+    },
+    {
+      "id": "58tongcheng",
+      "name": "58同城招聘",
+      "category": "分类信息招聘",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.58.com",
+      "search": "站内搜索：{query}",
+      "access": "公开；部分岗位需登录",
+      "best_for": "蓝领、门店、基层与即时到岗岗位",
+      "tips": "警惕中介费、押金与虚假地址；优先选择企业认证账号"
+    },
+    {
+      "id": "jobfair",
+      "name": "校园双选会与宣讲会",
+      "category": "校园招聘",
+      "scope": [
+        "campus"
+      ],
+      "base": "目标高校就业信息网 / 线下双选会",
+      "search": "学校名 + 双选会/宣讲会 + 年份",
+      "access": "公开或校内",
+      "best_for": "现场投递、提前批、实习转正与地方人才引进",
+      "tips": "以学校就业网公告为准；不进非官方收费内推群，不交任何押金"
+    },
+    {
+      "id": "xuandiao",
+      "name": "选调生招录专题",
+      "category": "公共部门",
+      "scope": [
+        "public_sector"
+      ],
+      "base": "各省组织部/人社厅选调生专题",
+      "search": "省份 + 选调生 + 公告 + 年份",
+      "access": "公开",
+      "best_for": "应届定向选调、基层锻炼与后备干部培养",
+      "tips": "核对院校范围、党员/学生干部条件、服务期与分配去向"
+    },
+    {
+      "id": "sanzhiyifu",
+      "name": "三支一扶与西部计划",
+      "category": "基层项目",
+      "scope": [
+        "public_sector"
+      ],
+      "base": "人社部/共青团中央专题页",
+      "search": "三支一扶 西部计划 公告 报名",
+      "access": "公开",
+      "best_for": "基层服务项目、考公定向岗位与加分政策",
+      "tips": "服务期、户籍、档案与期满政策逐条问清，不轻信口头承诺"
+    },
+    {
+      "id": "otta",
+      "name": "Otta",
+      "category": "国际招聘",
+      "scope": [
+        "social"
+      ],
+      "base": "https://otta.com",
+      "search": "https://otta.com/jobs?search={query}",
+      "access": "公开；投递需注册",
+      "best_for": "科技与初创公司、英文岗位",
+      "tips": "投递前核对融资阶段、工作授权与远程政策"
+    },
+    {
+      "id": "builtin",
+      "name": "Built In",
+      "category": "国际招聘",
+      "scope": [
+        "social"
+      ],
+      "base": "https://builtin.com",
+      "search": "https://builtin.com/jobs?search={query}",
+      "access": "公开",
+      "best_for": "美国科技公司与远程岗位",
+      "tips": "注意时区、工作授权与薪资区间口径（是否含股权）"
+    },
+    {
+      "id": "efinancialcareers",
+      "name": "eFinancialCareers",
+      "category": "金融招聘",
+      "scope": [
+        "social"
+      ],
+      "base": "https://www.efinancialcareers.com",
+      "search": "https://www.efinancialcareers.com/jobs?q={query}",
+      "access": "公开；部分需登录",
+      "best_for": "金融、投行、风控与量化岗位",
+      "tips": "核对牌照、签证与背景调查要求，薪资常以当地货币计"
+    },
+    {
+      "id": "un_careers",
+      "name": "UN Careers",
+      "category": "国际组织",
+      "scope": [
+        "social"
+      ],
+      "base": "https://careers.un.org",
+      "search": "https://careers.un.org/jobSearch?keyword={query}",
+      "access": "公开；需注册",
+      "best_for": "联合国系统与国际组织岗位",
+      "tips": "流程长，需英文简历与笔试；注意国籍、语言与派驻要求"
+    }
+  ]
+}

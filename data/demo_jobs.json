@@ -1,0 +1,58 @@
+[
+  {
+    "company": "示例云科技（上海）有限公司",
+    "location": "上海",
+    "salary_text": "25-35K·14薪",
+    "company_type": "private",
+    "source": "演示数据",
+    "url": "https://example.com/jobs/pm-001",
+    "deadline": "2026-12-31",
+    "raw_text": "高级产品经理（B 端）\n示例云科技（上海）有限公司 · 上海 · 25-35K·14薪\n岗位职责：\n1. 负责企业客户管理产品的需求分析与版本规划；\n2. 协调设计、研发、测试推进迭代上线；\n3. 基于数据与用户反馈持续优化核心流程。\n任职要求：\n1. 本科及以上学历，3 年以上 B 端产品经验；\n2. 熟练使用 Axure、Figma，具备 SQL 数据分析能力；\n3. 有 CRM 或 SaaS 产品经验优先；\n4. 具备良好的跨团队沟通与项目推进能力。\n福利：五险一金、双休、年度体检。"
+  },
+  {
+    "company": "示例数据服务有限公司",
+    "location": "杭州",
+    "salary_text": "20-28K",
+    "company_type": "private",
+    "source": "演示数据",
+    "url": "https://example.com/jobs/da-002",
+    "raw_text": "数据分析师\n示例数据服务有限公司 · 杭州 · 20-28K\n岗位职责：\n1. 搭建业务指标体系与数据看板；\n2. 输出经营分析报告，支持业务决策；\n3. 设计 A/B 实验并评估效果。\n任职要求：\n1. 本科及以上学历，统计学、数学或计算机相关专业；\n2. 熟练使用 SQL、Python、Excel、Tableau；\n3. 2 年以上数据分析经验，有互联网行业经验优先；\n4. 具备结构化表达与跨部门协作能力。"
+  },
+  {
+    "company": "示例外资消费品公司",
+    "location": "上海",
+    "salary_text": "18-25K·13薪",
+    "company_type": "foreign",
+    "source": "演示数据",
+    "url": "https://example.com/jobs/mkt-003",
+    "raw_text": "Marketing Specialist\nResponsibilities:\n1. Plan and execute integrated marketing campaigns.\n2. Manage social media content and agency partners.\n3. Track campaign ROI and report to regional team.\nRequirements:\n1. Bachelor degree or above, 2+ years marketing experience.\n2. Fluent English and Chinese, both written and spoken.\n3. Experience with SEO/SEM and data analysis is a plus.\n4. Able to work across time zones."
+  },
+  {
+    "company": "示例省属事业单位",
+    "location": "南京",
+    "salary_text": "面议",
+    "company_type": "public_institution",
+    "job_type": "public_sector",
+    "source": "演示数据",
+    "url": "https://example.com/jobs/ps-004",
+    "raw_text": "综合管理岗（事业单位公开招聘）\n示例省属事业单位 · 南京 · 薪资面议\n岗位职责：\n1. 负责公文写作、会议组织与综合协调；\n2. 参与政策调研与材料起草；\n3. 完成领导交办的其他工作。\n任职要求：\n1. 本科及以上学历，专业不限；\n2. 年龄 35 周岁以下；\n3. 具备较强的文字表达与沟通协调能力；\n4. 中共党员优先。\n说明：需参加统一笔试与结构化面试，录用后服务期 5 年。"
+  },
+  {
+    "company": "示例央企能源集团",
+    "location": "北京",
+    "salary_text": "18-24K·14薪",
+    "company_type": "state_owned",
+    "source": "演示数据",
+    "url": "https://example.com/jobs/fin-005",
+    "raw_text": "财务分析岗\\n示例央企能源集团 · 北京 · 18-24K·14薪\\n岗位职责：\\n1. 负责预算编制、经营分析与成本管控；\\n2. 参与投资项目财务测算与风险评估；\\n3. 对接审计与税务申报。\\n任职要求：\\n1. 本科及以上学历，会计学、财务管理相关专业；\\n2. 3 年以上财务分析经验，持有中级会计职称优先；\\n3. 熟练使用 Excel、SAP，具备较强的数据敏感度。"
+  },
+  {
+    "company": "示例跨境创业公司",
+    "location": "深圳",
+    "salary_text": "15-20K",
+    "company_type": "startup",
+    "source": "演示数据",
+    "url": "https://example.com/jobs/ops-006",
+    "raw_text": "海外运营专员\\n示例跨境创业公司 · 深圳 · 15-20K\\n岗位职责：\\n1. 负责东南亚市场的内容运营与社群维护；\\n2. 对接本地达人与渠道，跟踪投放效果；\\n3. 输出周度运营数据与优化建议。\\n任职要求：\\n1. 本科及以上学历，1 年以上海外运营经验；\\n2. 英语可作为工作语言，会泰语或越南语优先；\\n3. 熟悉 TikTok、Instagram 等平台。"
+  }
+]

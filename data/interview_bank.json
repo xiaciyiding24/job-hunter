@@ -1,0 +1,1516 @@
+{
+  "generated": "2026-12-01",
+  "note": "面试题库与话术框架。答案必须由用户真实经历填充，不提供可背诵的虚构范例；所有数字以用户提供为准。v1.1 增补 AI 视频面、在线测评与 AI 时代高频问题。",
+  "rounds": {
+    "hr": "HR 初筛：动机、稳定性、薪资、到岗时间、基本信息一致性",
+    "hiring_manager": "业务面：经历深度、能力匹配、做事方式、团队协作",
+    "cross": "交叉面：跨团队协作、冲突处理、全局视角",
+    "executive": "高管面：行业判断、战略理解、价值观、长期动机",
+    "technical": "技术面：项目深度、原理、设计、调试、取舍",
+    "case": "案例面：结构化拆解、假设、数据、结论",
+    "group": "群面/无领导：角色、倾听、推进、总结",
+    "public_sector": "公考/事业单位面试：结构化、政策理解、群众工作、应急应变",
+    "final": "终面/谈薪：总包、职级、汇报线、入职安排",
+    "ai_video": "AI 视频面：异步录制、限时作答、镜头表达与机器初筛，注意语速、结构与环境",
+    "assessment": "在线测评/笔试：行测、性格测评、专业知识与编程题，先看规则再控节奏"
+  },
+  "questions": [
+    {
+      "id": "self_intro",
+      "category": "开场",
+      "question": "请做一个自我介绍。",
+      "question_en": "Tell me about yourself.",
+      "intent": "考察表达结构、与岗位的相关性、时间控制",
+      "answer_hint": "三段式：我是谁（学历/年限/方向）→ 最相关的两段经历与一个量化结果 → 为什么是这个岗位。控制 90 秒内，不复述简历全文。",
+      "red_flags": [
+        "从出生地讲到大学社团",
+        "只有形容词没有事实",
+        "与岗位无关的内容占主导"
+      ],
+      "followups": [
+        "用一句话概括你的核心优势"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "why_company",
+      "category": "开场",
+      "question": "为什么选择我们公司？",
+      "question_en": "Why do you want to work here?",
+      "intent": "考察动机真实性、对公司的了解、稳定性",
+      "answer_hint": "公司层面（业务/产品/阶段）+ 岗位层面（职责与你的匹配）+ 个人层面（你能贡献什么）。至少一个只有做过功课才知道的细节。",
+      "red_flags": [
+        "只说 '平台大/稳定/离家近'",
+        "把公司名说错",
+        "贬低现公司"
+      ],
+      "followups": [
+        "你还面了哪些公司？",
+        "如果我们和另一家同时给 offer，你怎么选？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "why_role",
+      "category": "开场",
+      "question": "为什么想做这个岗位？",
+      "question_en": "Why this role?",
+      "intent": "考察对岗位的真实理解与长期意愿",
+      "answer_hint": "拆解岗位的 2-3 个核心工作，对应你做过的事与想补的能力；说明这不是跳板。",
+      "red_flags": [
+        "对岗位职责理解错误",
+        "只谈兴趣不谈能力",
+        "明显把岗位当过渡"
+      ],
+      "followups": [
+        "你觉得这个岗位最难的部分是什么？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "career_goal",
+      "category": "开场",
+      "question": "你未来三到五年的职业规划是什么？",
+      "question_en": "What are your career goals for the next 3-5 years?",
+      "intent": "考察方向感、稳定性与岗位是否匹配",
+      "answer_hint": "给出一个与岗位同方向、可分阶段验证的目标；第一年打好什么基础，二三年独立负责什么。避免 '想当管理者' 或 '想创业' 这类与岗位冲突的答案，除非岗位确实支持。",
+      "red_flags": [
+        "规划与岗位无关",
+        "空泛无阶段",
+        "把公司当跳板"
+      ],
+      "followups": [
+        "如果三年内没有晋升机会，你会怎么做？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "proud_project",
+      "category": "经历",
+      "question": "讲一个你最有成就感的项目。",
+      "question_en": "Tell me about a project you are most proud of.",
+      "intent": "考察项目深度、个人贡献、结果意识",
+      "answer_hint": "STAR：背景与目标 → 你的具体动作（不是团队做了什么）→ 可量化结果 → 复盘与可迁移经验。准备一个与目标岗位最相关的项目。",
+      "red_flags": [
+        "全程用 '我们' 掩盖个人贡献",
+        "只讲过程不讲结果",
+        "项目与岗位完全无关且无迁移说明"
+      ],
+      "followups": [
+        "如果重来一次，你会改什么？",
+        "最大的技术/业务难点是什么？"
+      ],
+      "stages": [
+        "hiring_manager",
+        "technical"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "failure",
+      "category": "经历",
+      "question": "讲一次失败或没做好的经历。",
+      "question_en": "Tell me about a failure.",
+      "intent": "考察复盘能力、诚实度、抗压",
+      "answer_hint": "选一个真实、代价可控、你负主要责任的案例；重点放在归因、补救与后来避免同类问题的机制。不要选 '我太追求完美' 这类伪失败。",
+      "red_flags": [
+        "把失败归咎于他人/环境",
+        "选致命诚信问题",
+        "没有复盘"
+      ],
+      "followups": [
+        "你从中学到了什么？后来怎么验证的？"
+      ],
+      "stages": [
+        "hiring_manager",
+        "cross"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "conflict",
+      "category": "经历",
+      "question": "讲一次你和同事/上级意见不合的经历。",
+      "question_en": "Tell me about a conflict at work.",
+      "intent": "考察沟通、边界感、解决冲突的方式",
+      "answer_hint": "描述分歧的事实 → 你如何倾听与澄清 → 用什么标准做决定 → 结果与关系维护。避免把对方描述成坏人。",
+      "red_flags": [
+        "情绪化评价他人",
+        "回避冲突或一味妥协",
+        "越权处理"
+      ],
+      "followups": [
+        "如果对方坚持不改，你会怎么办？"
+      ],
+      "stages": [
+        "hiring_manager",
+        "cross"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "teamwork",
+      "category": "经历",
+      "question": "举一个你推动跨团队协作的例子。",
+      "question_en": "Tell me about a time you drove cross-team collaboration.",
+      "intent": "考察影响力、干系人管理、推进力",
+      "answer_hint": "说明目标与各方诉求 → 你如何找到共同利益与节奏 → 用什么机制同步 → 结果。",
+      "red_flags": [
+        "只靠上级压人",
+        "没有明确结果",
+        "把协作说成单向通知"
+      ],
+      "followups": [
+        "遇到不配合的团队你怎么处理？"
+      ],
+      "stages": [
+        "cross",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "pressure",
+      "category": "经历",
+      "question": "讲一次你在高压/紧急情况下完成任务的经历。",
+      "question_en": "Tell me about a time you worked under pressure.",
+      "intent": "考察抗压、优先级、执行质量",
+      "answer_hint": "说明压力来源与约束 → 你如何拆解与取舍 → 具体动作 → 结果与代价（是否牺牲了质量/健康）。",
+      "red_flags": [
+        "把加班当唯一答案",
+        "结果不可验证",
+        "忽视风险"
+      ],
+      "followups": [
+        "你如何判断什么可以砍？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "tight_deadline",
+      "category": "经历",
+      "question": "如果同时有三件事都要今天完成，你怎么办？",
+      "question_en": "How do you prioritize when everything is urgent?",
+      "intent": "考察优先级判断与沟通",
+      "answer_hint": "先确认影响与截止时间的真实性 → 按 '影响×不可逆×依赖' 排序 → 主动向上同步取舍 → 留出缓冲。给出一个你真实处理过的例子。",
+      "red_flags": [
+        "全部答应然后熬夜",
+        "不问优先级",
+        "把决定权全推给上级"
+      ],
+      "followups": [
+        "如果上级坚持三件都要，你怎么说？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "learn_fast",
+      "category": "经历",
+      "question": "讲一次你在很短时间内学会新技能并用到工作中的经历。",
+      "question_en": "Tell me about learning something quickly.",
+      "intent": "考察学习能力与方法论",
+      "answer_hint": "说明起点与期限 → 学习路径（资料/请教/实践）→ 产出与验证 → 形成的方法。",
+      "red_flags": [
+        "只说 '我学习能力强'",
+        "没有产出",
+        "夸大掌握程度"
+      ],
+      "followups": [
+        "你如何判断自己真的学会了？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "detail",
+      "category": "经历",
+      "question": "讲一次你发现别人没注意到的关键问题。",
+      "question_en": "Tell me about a time you caught a critical detail.",
+      "intent": "考察细致度、风险意识、责任心",
+      "answer_hint": "说明问题如何被发现 → 影响有多大 → 你如何处理与预防。",
+      "red_flags": [
+        "事后诸葛",
+        "问题本身不重要",
+        "没有后续机制"
+      ],
+      "followups": [
+        "你平时用什么方法减少疏漏？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "leadership",
+      "category": "经历",
+      "question": "讲一次你带领团队完成目标的经历。",
+      "question_en": "Tell me about a time you led a team.",
+      "intent": "考察领导力、目标拆解、激励",
+      "answer_hint": "团队规模与目标 → 你如何分工、设节奏、处理掉队 → 结果。没有正式管理经验可用项目牵头、社团、跨部门推动替代。",
+      "red_flags": [
+        "把 '参与' 说成 '领导'",
+        "只讲权力不讲结果",
+        "团队冲突失控"
+      ],
+      "followups": [
+        "你怎么处理表现不达标的成员？"
+      ],
+      "stages": [
+        "hiring_manager",
+        "executive"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "cross_team",
+      "category": "经历",
+      "question": "当你的目标和其他团队的目标冲突时，你怎么处理？",
+      "question_en": "How do you handle conflicting priorities with another team?",
+      "intent": "考察全局观、协商与升级机制",
+      "answer_hint": "先对齐更高层目标 → 找数据与事实 → 设计交换或分阶段方案 → 必要时按机制升级，不搞人身对抗。",
+      "red_flags": [
+        "直接对抗",
+        "消极执行",
+        "越级告状"
+      ],
+      "followups": [
+        "举一个你真实处理过的例子。"
+      ],
+      "stages": [
+        "cross"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "category": "经历",
+      "question": "在信息不完整、目标不清晰的情况下，你怎么推进工作？",
+      "question_en": "How do you work with ambiguity?",
+      "intent": "考察结构化思维与主动性",
+      "answer_hint": "先把模糊目标转成可验证假设 → 找最小闭环 → 快速验证与同步 → 迭代。给出真实案例。",
+      "red_flags": [
+        "等指令",
+        "盲目投入大量资源",
+        "不设止损点"
+      ],
+      "followups": [
+        "你如何决定什么时候该停下来问？"
+      ],
+      "stages": [
+        "hiring_manager",
+        "cross"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "strengths",
+      "category": "能力",
+      "question": "你最大的优势是什么？",
+      "question_en": "What is your greatest strength?",
+      "intent": "考察自我认知与岗位匹配",
+      "answer_hint": "选一个岗位真正需要的优势，用一段具体经历证明，并说明边界（在什么情况下反而不适用）。",
+      "red_flags": [
+        "列一堆形容词",
+        "优势与岗位无关",
+        "过度自夸"
+      ],
+      "followups": [
+        "这个优势有没有给你带来过麻烦？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "weaknesses",
+      "category": "能力",
+      "question": "你最大的缺点是什么？",
+      "question_en": "What is your greatest weakness?",
+      "intent": "考察诚实、自省与改进",
+      "answer_hint": "选一个真实、非致命、与岗位核心要求不冲突的缺点；说明你正在用什么具体方法改进，以及最近一次改进的证据。",
+      "red_flags": [
+        "'我太追求完美' 等伪缺点",
+        "把核心能力说成缺点",
+        "只说缺点不说改进"
+      ],
+      "followups": [
+        "你为改进做了什么？效果如何？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "feedback",
+      "category": "能力",
+      "question": "你收到过最难接受的反馈是什么？",
+      "question_en": "What is the toughest feedback you have received?",
+      "intent": "考察接受反馈与成长型思维",
+      "answer_hint": "如实说反馈内容 → 你当时的反应 → 你如何验证与调整 → 后续变化。",
+      "red_flags": [
+        "否认反馈",
+        "把反馈归因于对方偏见",
+        "没有后续行动"
+      ],
+      "followups": [
+        "你后来怎么知道改进有效？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "mistake",
+      "category": "能力",
+      "question": "讲一次你犯了错误并承担后果的经历。",
+      "question_en": "Tell me about a mistake you made.",
+      "intent": "考察责任感与诚信",
+      "answer_hint": "说明错误、影响、你如何第一时间止损与补救、如何防止复发。不要选涉及造假/泄密/歧视的红线错误。",
+      "red_flags": [
+        "隐瞒或甩锅",
+        "轻描淡写",
+        "没有补救"
+      ],
+      "followups": [
+        "如果当时没人发现，你会主动说吗？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "prioritize",
+      "category": "能力",
+      "question": "你如何判断一件事值不值得做？",
+      "question_en": "How do you decide what is worth doing?",
+      "intent": "考察价值判断与取舍",
+      "answer_hint": "给出你的判断框架：目标贡献、成本、可逆性、机会成本；用真实例子说明你砍掉过什么。",
+      "red_flags": [
+        "什么都想做",
+        "只按上级喜好",
+        "没有成本意识"
+      ],
+      "followups": [
+        "举一个你主动砍掉项目的例子。"
+      ],
+      "stages": [
+        "hiring_manager",
+        "executive"
+      ],
+      "job_types": [
+        "experienced",
+        "product"
+      ]
+    },
+    {
+      "id": "why_leaving",
+      "category": "离职",
+      "question": "你为什么离开上一家公司/为什么想换工作？",
+      "question_en": "Why are you leaving your current role?",
+      "intent": "考察动机、稳定性与职业成熟度",
+      "answer_hint": "用 '发展受限/方向不匹配/客观变化' 这类可控、向前看的表述；可以指出问题但不要人身攻击，重点说明你为什么选择下一份工作。",
+      "red_flags": [
+        "大骂前公司/领导",
+        "只说钱",
+        "频繁跳槽且无解释"
+      ],
+      "followups": [
+        "如果现公司给你加薪，你会留下吗？",
+        "你理想的下一个环境是什么样？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "gap",
+      "category": "离职",
+      "question": "这段空窗期你在做什么？",
+      "question_en": "What did you do during this employment gap?",
+      "intent": "考察诚实、规划与状态",
+      "answer_hint": "如实说明原因（家庭/健康/学习/求职），重点讲这段时间的具体行动与产出，以及现在为什么准备好回归。",
+      "red_flags": [
+        "编造经历",
+        "含糊其辞",
+        "对空窗期表现出防御"
+      ],
+      "followups": [
+        "你如何保持专业状态？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "relocation",
+      "category": "离职",
+      "question": "这个岗位需要异地/出差/驻场，你能接受吗？",
+      "question_en": "Are you open to relocation or travel?",
+      "intent": "考察真实意愿与稳定性",
+      "answer_hint": "如实回答可接受的范围与条件（家庭、频率、期限），不要为了拿 offer 先答应再反悔。",
+      "red_flags": [
+        "为了 offer 满口答应",
+        "对地点含糊",
+        "明显抵触却不说"
+      ],
+      "followups": [
+        "如果长期驻场，你怎么考虑？"
+      ],
+      "stages": [
+        "hr",
+        "final"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "salary_expectation",
+      "category": "离职",
+      "question": "你的期望薪资是多少？",
+      "question_en": "What are your salary expectations?",
+      "intent": "考察自我定位、信息准备与谈判空间",
+      "answer_hint": "先给区间（基于市场与当前总包），说明包含的构成（月薪×月数、奖金、补贴），并反问岗位预算与薪资结构；不要先报一个远低于市场的数。",
+      "red_flags": [
+        "报一个没有依据的低价",
+        "只说 '按公司标准'",
+        "把当前薪资虚报过高且无法解释"
+      ],
+      "followups": [
+        "如果低于你的期望，你会考虑吗？",
+        "你当前的总包是多少？"
+      ],
+      "stages": [
+        "hr",
+        "final"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "offer_compare",
+      "category": "离职",
+      "question": "如果你同时拿到多个 offer，你怎么选？",
+      "question_en": "How would you choose between multiple offers?",
+      "intent": "考察决策标准与对我们的真实意向",
+      "answer_hint": "给出你的权重：成长/团队/业务/总包/地点/稳定性；说明本公司在这些维度上的吸引力。不要把话说死，也不要拿 offer 威胁。",
+      "red_flags": [
+        "只比钱",
+        "编造竞品 offer 抬价",
+        "态度傲慢"
+      ],
+      "followups": [
+        "我们的 offer 你最在意哪一点？"
+      ],
+      "stages": [
+        "final"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "availability",
+      "category": "离职",
+      "question": "你最快什么时候能到岗？",
+      "question_en": "When can you start?",
+      "intent": "考察时间可行性与离职流程",
+      "answer_hint": "给出真实时间：离职通知期、交接、证件/签证；如果有多个时间点，说明主方案与备选。",
+      "red_flags": [
+        "承诺不可能的时间",
+        "对离职交接不重视"
+      ],
+      "followups": [
+        "现公司交接需要多久？"
+      ],
+      "stages": [
+        "hr",
+        "final"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "why_major",
+      "category": "校招",
+      "question": "你为什么选择这个专业？现在为什么不做本专业？",
+      "question_en": "Why did you choose your major, and why not pursue it?",
+      "intent": "考察选择逻辑与转行动机",
+      "answer_hint": "如实说明专业选择与转变原因，强调可迁移能力与为新方向做的准备（课程、项目、实习）。",
+      "red_flags": [
+        "贬低本专业",
+        "没有为新方向做准备",
+        "动机前后矛盾"
+      ],
+      "followups": [
+        "你为新方向补了哪些课/项目？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus"
+      ]
+    },
+    {
+      "id": "internship",
+      "category": "校招",
+      "question": "讲一段你最有收获的实习经历。",
+      "question_en": "Tell me about your most valuable internship.",
+      "intent": "考察实际工作能力与职业素养",
+      "answer_hint": "STAR，重点讲你独立负责的部分、与同事协作、学到的工作方法，而不是只讲公司名气。",
+      "red_flags": [
+        "把打杂说成核心项目",
+        "没有具体产出",
+        "抱怨带教"
+      ],
+      "followups": [
+        "如果再来一次，你会怎么做？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus"
+      ]
+    },
+    {
+      "id": "student_activity",
+      "category": "校招",
+      "question": "你在社团/学生工作中最得意的一件事是什么？",
+      "question_en": "Tell me about your proudest student activity achievement.",
+      "intent": "考察组织、沟通与执行力",
+      "answer_hint": "活动规模、你的角色、遇到的困难、结果与复盘；把它翻译成职场可迁移能力。",
+      "red_flags": [
+        "只讲头衔",
+        "夸大成果",
+        "与岗位无关且无迁移"
+      ],
+      "followups": [
+        "你如何处理团队里的搭便车？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus"
+      ]
+    },
+    {
+      "id": "no_experience",
+      "category": "校招",
+      "question": "你没有相关实习经历，凭什么胜任这个岗位？",
+      "question_en": "You have no relevant internship. Why should we hire you?",
+      "intent": "考察自我认知与补位能力",
+      "answer_hint": "承认差距 → 用课程/项目/竞赛/自学证明相关能力 → 说明入职后的补课计划与低风险试岗意愿。",
+      "red_flags": [
+        "回避差距",
+        "空喊学习能力强",
+        "贬低有实习的人"
+      ],
+      "followups": [
+        "你做过哪些与岗位直接相关的事？"
+      ],
+      "stages": [
+        "hiring_manager"
+      ],
+      "job_types": [
+        "campus"
+      ]
+    },
+    {
+      "id": "further_study",
+      "category": "校招",
+      "question": "你打算考研/考公/出国吗？",
+      "question_en": "Are you planning to pursue further study?",
+      "intent": "考察稳定性与诚信",
+      "answer_hint": "如实回答。如果确实在准备，说明时间安排与对公司的影响；不要隐瞒导致入职后冲突。",
+      "red_flags": [
+        "撒谎",
+        "把工作当备胎且不说明",
+        "对时间安排含糊"
+      ],
+      "followups": [
+        "如果入职和考试冲突，你怎么处理？"
+      ],
+      "stages": [
+        "hr"
+      ],
+      "job_types": [
+        "campus"
+      ]
+    },
+    {
+      "id": "sanfang",
+      "category": "校招",
+      "question": "你签三方了吗？违约金怎么处理？",
+      "question_en": "Have you signed a tripartite agreement?",
+      "intent": "考察诚信与流程意识",
+      "answer_hint": "如实说明签约状态、违约金金额与解约流程；不要同时隐瞒多家。",
+      "red_flags": [
+        "隐瞒已签三方",
+        "鼓励违约",
+        "对流程不清楚"
+      ],
+      "followups": [
+        "如果我们也发 offer，你多久能处理完解约？"
+      ],
+      "stages": [
+        "hr"
+      ],
+      "job_types": [
+        "campus"
+      ]
+    },
+    {
+      "id": "public_analysis",
+      "category": "公考",
+      "question": "请谈谈你对 '基层治理要既接天线又接地气' 的理解。",
+      "question_en": "Discuss how grassroots governance should align with policy and local needs.",
+      "intent": "考察政策理解、分析深度与表达能力",
+      "answer_hint": "破题（含义）→ 分析（为什么重要、现实问题）→ 对策（结合岗位与基层实际）→ 收束。用 '观点—依据—例证—结论' 结构，不喊口号。",
+      "red_flags": [
+        "空喊口号",
+        "脱离题目",
+        "对策不可执行"
+      ],
+      "followups": [
+        "如果你到基层，第一件事做什么？"
+      ],
+      "stages": [
+        "public_sector"
+      ],
+      "job_types": [
+        "public_sector"
+      ]
+    },
+    {
+      "id": "public_organize",
+      "category": "公考",
+      "question": "单位让你组织一次面向社区居民的政策宣讲活动，你怎么做？",
+      "question_en": "How would you organize a community policy briefing?",
+      "intent": "考察组织协调与执行细节",
+      "answer_hint": "目标与对象 → 方案（时间/地点/内容/讲师/物料）→ 分工与预案（天气/人数/舆情）→ 宣传与报名 → 现场执行 → 效果评估与复盘。",
+      "red_flags": [
+        "只有流程没有重点",
+        "忽视老人/外来人口",
+        "没有应急预案"
+      ],
+      "followups": [
+        "如果到场人数远低于预期，怎么办？"
+      ],
+      "stages": [
+        "public_sector"
+      ],
+      "job_types": [
+        "public_sector"
+      ]
+    },
+    {
+      "id": "public_emergency",
+      "category": "公考",
+      "question": "你在值班时接到群众反映小区停水两天，情绪激动，你怎么处理？",
+      "question_en": "How do you handle an angry resident reporting a two-day water outage?",
+      "intent": "考察应急应变、群众工作与边界",
+      "answer_hint": "先安抚与倾听 → 核实事实与影响范围 → 协调责任单位并给出时间表 → 持续反馈 → 事后回访与机制改进；不承诺无权承诺的事。",
+      "red_flags": [
+        "推诿",
+        "与群众争执",
+        "乱承诺"
+      ],
+      "followups": [
+        "如果物业和供水公司互相推诿呢？"
+      ],
+      "stages": [
+        "public_sector"
+      ],
+      "job_types": [
+        "public_sector"
+      ]
+    },
+    {
+      "id": "public_relation",
+      "category": "公考",
+      "question": "老同事把本该他做的工作推给你，你怎么办？",
+      "question_en": "How do you handle a colleague pushing their work onto you?",
+      "intent": "考察人际关系、原则与沟通",
+      "answer_hint": "先理解原因与工作边界 → 在合适场合沟通 → 以工作目标为重提出分工方案 → 必要时按流程向领导反映，不激化矛盾。",
+      "red_flags": [
+        "一味忍让",
+        "公开冲突",
+        "越级告状"
+      ],
+      "followups": [
+        "如果对方是领导亲属呢？"
+      ],
+      "stages": [
+        "public_sector"
+      ],
+      "job_types": [
+        "public_sector"
+      ]
+    },
+    {
+      "id": "public_group",
+      "category": "公考",
+      "question": "无领导小组讨论：请就 '城市老旧小区改造的优先顺序' 达成一致。",
+      "question_en": "Lead a group discussion on prioritizing old neighborhood renovation.",
+      "intent": "考察角色定位、倾听、推进与总结",
+      "answer_hint": "先明确目标与评价标准 → 推动每人发言并记录 → 归纳分歧 → 提出可执行的排序框架 → 留时间总结。不要抢话或当隐形人。",
+      "red_flags": [
+        "全程抢话",
+        "不倾听",
+        "没有时间管理",
+        "总结偏题"
+      ],
+      "followups": [
+        "你如何评价自己在小组中的角色？"
+      ],
+      "stages": [
+        "group"
+      ],
+      "job_types": [
+        "public_sector",
+        "campus"
+      ]
+    },
+    {
+      "id": "public_motivation",
+      "category": "公考",
+      "question": "你为什么报考基层岗位？能接受长期在乡镇工作吗？",
+      "question_en": "Why apply for a grassroots position? Can you commit long-term?",
+      "intent": "考察动机真实性与稳定性",
+      "answer_hint": "结合个人经历说明与基层工作的连接 → 对工作条件有真实认知 → 给出可验证的长期承诺；不要美化基层。",
+      "red_flags": [
+        "只说 '稳定/体面'",
+        "明显不了解基层",
+        "把基层当跳板"
+      ],
+      "followups": [
+        "如果五年内不能调回城里，你怎么办？"
+      ],
+      "stages": [
+        "public_sector"
+      ],
+      "job_types": [
+        "public_sector"
+      ]
+    },
+    {
+      "id": "english_intro",
+      "category": "外企",
+      "question": "Please introduce yourself in English.",
+      "question_en": "Please introduce yourself in English.",
+      "intent": "考察英文表达与岗位沟通能力",
+      "answer_hint": "90 秒结构与中文一致：current role → 2 relevant achievements with numbers → why this role. 提前练熟，不背长难句。",
+      "red_flags": [
+        "背诵痕迹过重",
+        "听不懂追问",
+        "夸大英文水平"
+      ],
+      "followups": [
+        "Why do you want to join an international company?"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "global_team",
+      "category": "外企",
+      "question": "你如何与不同时区/文化背景的同事协作？",
+      "question_en": "How do you collaborate across time zones and cultures?",
+      "intent": "考察跨文化沟通与异步协作",
+      "answer_hint": "说明你的沟通机制（文档、周会、异步更新）、语言与时间安排、处理误解的案例。",
+      "red_flags": [
+        "假设所有人都说中文",
+        "忽视时区",
+        "没有书面记录习惯"
+      ],
+      "followups": [
+        "讲一个跨文化误解的例子。"
+      ],
+      "stages": [
+        "hiring_manager",
+        "cross"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "tech_project_deep",
+      "category": "技术",
+      "question": "挑一个你负责的项目，讲清架构、关键取舍和你的贡献。",
+      "question_en": "Walk me through a project you owned: architecture, trade-offs, and your contribution.",
+      "intent": "考察技术深度、决策过程与 ownership",
+      "answer_hint": "背景与约束 → 方案选项与取舍（为什么不选另一个）→ 你的具体实现 → 指标结果 → 遗留问题与后续。准备好被追问三层。",
+      "red_flags": [
+        "只会背概念",
+        "说不清自己的部分",
+        "没有取舍"
+      ],
+      "followups": [
+        "如果流量涨 10 倍，哪里先崩？",
+        "这个设计有什么代价？"
+      ],
+      "stages": [
+        "technical"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "system_design",
+      "category": "技术",
+      "question": "设计一个支持百万用户的短链接服务。",
+      "question_en": "Design a URL shortener for millions of users.",
+      "intent": "考察系统设计、容量估算与权衡",
+      "answer_hint": "需求与规模假设 → API 与数据模型 → 短码生成 → 读写路径与缓存 → 存储与分片 → 可用性与监控 → 取舍。先说假设再画。",
+      "red_flags": [
+        "不确认需求就开画",
+        "没有容量估算",
+        "忽视一致性与过期策略"
+      ],
+      "followups": [
+        "如何防止短码被枚举？",
+        "如何做灰度与回滚？"
+      ],
+      "stages": [
+        "technical"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "debugging",
+      "category": "技术",
+      "question": "线上接口 P99 突然从 200ms 涨到 2s，你怎么排查？",
+      "question_en": "How do you debug a sudden P99 latency spike?",
+      "intent": "考察排查方法论与工具",
+      "answer_hint": "先确认影响面与时间点 → 看监控（流量/依赖/资源/发布）→ 分层定位（入口/应用/DB/下游）→ 假设与验证 → 止损（回滚/限流）→ 根因与复盘。",
+      "red_flags": [
+        "直接改代码碰运气",
+        "不看监控",
+        "没有止损"
+      ],
+      "followups": [
+        "如果是下游慢查询，你怎么确认？"
+      ],
+      "stages": [
+        "technical"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "tradeoff",
+      "category": "技术",
+      "question": "讲一个你为了上线速度牺牲技术质量的例子，后来怎么补？",
+      "question_en": "Tell me about a time you traded quality for speed.",
+      "intent": "考察工程判断与债务管理",
+      "answer_hint": "说明约束与取舍 → 你如何把风险控制在可接受范围 → 上线后如何补债与验证。",
+      "red_flags": [
+        "否认做过取舍",
+        "没有风险控制",
+        "债务永远不还"
+      ],
+      "followups": [
+        "你如何决定什么时候还技术债？"
+      ],
+      "stages": [
+        "technical"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "case_market",
+      "category": "案例",
+      "question": "估算一下这个城市每天有多少人点外卖。",
+      "question_en": "Estimate daily food-delivery orders in this city.",
+      "intent": "考察结构化估算与假设管理",
+      "answer_hint": "先定义范围 → 拆解人口×渗透率×频次（或供给侧）→ 给出假设与区间 → 交叉验证 → 说明误差来源。",
+      "red_flags": [
+        "直接猜一个数",
+        "假设不合理",
+        "不说明误差"
+      ],
+      "followups": [
+        "如果渗透率提高一倍，结果怎么变？"
+      ],
+      "stages": [
+        "case"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "case_priority",
+      "category": "案例",
+      "question": "产品留存下降 10%，你怎么定位原因？",
+      "question_en": "How would you diagnose a 10% drop in retention?",
+      "intent": "考察指标拆解与验证",
+      "answer_hint": "确认口径与时间 → 分群（新老/渠道/版本/地区）→ 拆漏斗 → 看外部与内部变化 → 提出假设并设计验证 → 给出行动。",
+      "red_flags": [
+        "直接给结论",
+        "不分群",
+        "混淆相关与因果"
+      ],
+      "followups": [
+        "如果数据团队说口径没问题呢？"
+      ],
+      "stages": [
+        "case",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced",
+        "product"
+      ]
+    },
+    {
+      "id": "pressure_question",
+      "category": "压力",
+      "question": "我觉得你的经历和这个岗位不太匹配，你怎么看？",
+      "question_en": "I don't think your experience fits this role. What do you say?",
+      "intent": "考察抗压、自我认知与说服力",
+      "answer_hint": "不防御、不迎合 → 承认差距的具体部分 → 用证据说明可迁移能力 → 给出入职后的补位计划。",
+      "red_flags": [
+        "情绪化反驳",
+        "全盘否定自己",
+        "空喊 '我可以学'"
+      ],
+      "followups": [
+        "如果只能招一个人，为什么是你？"
+      ],
+      "stages": [
+        "pressure",
+        "executive"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "anything_else",
+      "category": "收尾",
+      "question": "你还有什么想让我们知道的？",
+      "question_en": "Is there anything else you'd like us to know?",
+      "intent": "最后的加分机会",
+      "answer_hint": "补一个前面没讲到的、与岗位强相关的证据；或重申你能解决的核心问题；简洁收尾。",
+      "red_flags": [
+        "说 '没有了'",
+        "重复前面内容",
+        "提出新的风险点"
+      ],
+      "followups": [],
+      "stages": [
+        "hiring_manager",
+        "final"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "questions_to_ask",
+      "category": "收尾",
+      "question": "你有什么问题想问我们？",
+      "question_en": "Do you have any questions for us?",
+      "intent": "考察准备度与真实意向",
+      "answer_hint": "准备 3 个问题：岗位成功标准、团队与汇报线、接下来流程；避免第一轮就问薪资福利。",
+      "red_flags": [
+        "没有问题",
+        "只问假期/加班/工资",
+        "问官网能查到的信息"
+      ],
+      "followups": [],
+      "stages": [
+        "hiring_manager",
+        "final"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "ai_video_intro",
+      "category": "AI面",
+      "question": "请面对镜头做一个 60 秒自我介绍（异步视频面试）。",
+      "question_en": "Record a 60-second self-introduction for an asynchronous video interview.",
+      "intent": "考察镜头表达、结构、时间控制与岗位相关性",
+      "answer_hint": "先给身份与方向，再给一个与岗位最相关的成果，最后一句说明为什么是这个岗位；控制在 55-65 秒。",
+      "red_flags": [
+        "照读简历",
+        "超过时限被打断",
+        "背景嘈杂或光线逆光"
+      ],
+      "followups": [
+        "用一句话说明你最能解决这个岗位的什么问题"
+      ],
+      "stages": [
+        "ai_video"
+      ],
+      "job_types": [
+        "campus",
+        "experienced",
+        "intern"
+      ]
+    },
+    {
+      "id": "ai_video_motivation",
+      "category": "AI面",
+      "question": "为什么选择我们公司和这个岗位？（视频限时 90 秒）",
+      "question_en": "Why this company and this role? (90-second video)",
+      "intent": "考察动机真实性、对公司的了解与稳定性",
+      "answer_hint": "公司侧给一个具体产品/业务事实，岗位侧给一个能力交集，最后给一个 2-3 年的落地目标。",
+      "red_flags": [
+        "只夸公司大",
+        "动机只是离家近",
+        "对公司业务一无所知"
+      ],
+      "followups": [
+        "如果同时拿到两个 offer，你会怎么选？"
+      ],
+      "stages": [
+        "ai_video"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "ai_video_case",
+      "category": "AI面",
+      "question": "请描述一次信息不全时你如何做决策（限时 2 分钟）。",
+      "question_en": "Describe a decision you made with incomplete information.",
+      "intent": "考察结构化思维、风险意识与复盘能力",
+      "answer_hint": "背景一句话，列出手上已有的 2-3 个信息，说明你如何设定假设与验证方式，最后给结果与复盘。",
+      "red_flags": [
+        "只说'我拍脑袋决定了'",
+        "没有验证动作",
+        "把团队成果说成个人成果"
+      ],
+      "followups": [
+        "如果验证结果与假设相反，你会怎么调整？"
+      ],
+      "stages": [
+        "ai_video",
+        "case"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "ai_video_technical",
+      "category": "AI面",
+      "question": "请口述一个你解决过的技术问题（限时 2 分钟）。",
+      "question_en": "Walk through a technical problem you solved in under two minutes.",
+      "intent": "考察技术表达、问题定位与取舍",
+      "answer_hint": "现象→定位手段→根因→修复→验证指标，按时间顺序讲，别从架构史讲起。",
+      "red_flags": [
+        "只讲结果不讲过程",
+        "术语堆砌",
+        "无法回答为什么选这个方案"
+      ],
+      "followups": [
+        "如果让你重做一次，你会改哪一步？"
+      ],
+      "stages": [
+        "ai_video",
+        "technical"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "assessment_personality",
+      "category": "测评",
+      "question": "性格测评里出现前后不一致的作答，会有什么影响？",
+      "question_en": "What happens if my answers in a personality assessment are inconsistent?",
+      "intent": "考察对测评机制的理解与作答策略",
+      "answer_hint": "测评通常有测谎与一致性校验；按真实工作习惯作答，不要为了'讨喜'临时改人设，前后矛盾会降低可信度。",
+      "red_flags": [
+        "背标准答案",
+        "全选极端选项",
+        "前后自相矛盾"
+      ],
+      "followups": [
+        "哪些岗位特质是这个岗位真正看重的？"
+      ],
+      "stages": [
+        "assessment"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "assessment_numeric",
+      "category": "测评",
+      "question": "行测/认知能力测评时间不够，应该怎么取舍？",
+      "question_en": "How should I manage time in a timed cognitive assessment?",
+      "intent": "考察节奏管理与得分策略",
+      "answer_hint": "先做擅长的模块并保证正确率，单题超过 90 秒先标记跳过，最后统一回填；不要在一道题上耗尽时间。",
+      "red_flags": [
+        "死磕一道题",
+        "不看题型说明",
+        "最后来不及提交"
+      ],
+      "followups": [
+        "你的强项模块是哪个，正确率大概多少？"
+      ],
+      "stages": [
+        "assessment"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "assessment_coding",
+      "category": "测评",
+      "question": "在线编程笔试有哪些容易被忽略的失分点？",
+      "question_en": "What are commonly missed points in online coding tests?",
+      "intent": "考察工程习惯与边界意识",
+      "answer_hint": "先读输入输出与边界条件，再写最小可运行版本；处理空输入、越界与超时；提交前用样例和自造边界各测一次。",
+      "red_flags": [
+        "不看数据范围",
+        "没有处理空输入",
+        "只在本地过样例"
+      ],
+      "followups": [
+        "时间复杂度是多少，瓶颈在哪？"
+      ],
+      "stages": [
+        "assessment",
+        "technical"
+      ],
+      "job_types": [
+        "campus",
+        "experienced"
+      ]
+    },
+    {
+      "id": "ai_tool_usage",
+      "category": "能力",
+      "question": "你日常如何使用 AI 工具提升工作效率？",
+      "question_en": "How do you use AI tools in your daily work?",
+      "intent": "考察工具素养、边界意识与真实产出",
+      "answer_hint": "举一个具体场景：任务→用了什么工具→如何校验结果→节省了多少时间；同时说明哪些环节绝不交给 AI。",
+      "red_flags": [
+        "只说'会用 ChatGPT'",
+        "没有校验环节",
+        "把 AI 产出直接交付"
+      ],
+      "followups": [
+        "AI 给出的结果错了，你怎么发现并纠正？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager",
+        "technical"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "career_gap",
+      "category": "离职",
+      "question": "简历中有一段空窗期，能解释一下吗？",
+      "question_en": "Can you explain the gap in your resume?",
+      "intent": "考察诚实度、规划能力与稳定性",
+      "answer_hint": "如实说明原因（家庭/健康/进修/求职周期），给出这段时间的具体动作与产出，最后说明为什么现在适合回到岗位。",
+      "red_flags": [
+        "编造经历",
+        "抱怨前公司",
+        "说不清这段时间做了什么"
+      ],
+      "followups": [
+        "这段经历对你接下来的选择有什么影响？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "layoff_reason",
+      "category": "离职",
+      "question": "为什么离开上一家公司？如果是裁员，你怎么看？",
+      "question_en": "Why did you leave your last company, and how do you view a layoff?",
+      "intent": "考察归因方式、情绪稳定性与事实一致性",
+      "answer_hint": "先给客观事实（业务调整/组织优化/个人发展方向），再给客观影响，最后给选择下一份工作的标准；不评价前同事。",
+      "red_flags": [
+        "把责任全推给公司",
+        "情绪化表达",
+        "与背调信息不一致"
+      ],
+      "followups": [
+        "如果新公司也遇到业务调整，你会怎么应对？"
+      ],
+      "stages": [
+        "hr",
+        "hiring_manager"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    },
+    {
+      "id": "competing_offer",
+      "category": "收尾",
+      "question": "你目前手上有其他 offer 吗？进度如何？",
+      "question_en": "Do you have other offers, and where are you in those processes?",
+      "intent": "考察求职进度、诚意与决策节奏",
+      "answer_hint": "如实说有无与大致阶段，不虚构竞品 offer；给出你自己的决策时间表，并说明最看重这个岗位的哪一点。",
+      "red_flags": [
+        "编造 offer 抬价",
+        "逼签式表达",
+        "说不清决策标准"
+      ],
+      "followups": [
+        "如果我们本周发 offer，你多久能决定？"
+      ],
+      "stages": [
+        "final",
+        "hr"
+      ],
+      "job_types": [
+        "experienced",
+        "campus"
+      ]
+    },
+    {
+      "id": "remote_collab",
+      "category": "能力",
+      "question": "你如何管理远程或跨时区协作？",
+      "question_en": "How do you manage remote or cross-time-zone collaboration?",
+      "intent": "考察异步沟通、文档能力与边界管理",
+      "answer_hint": "给一个具体做法：文档先行、决策记录、固定同步点、超时升级机制；举一次跨时区交付的例子。",
+      "red_flags": [
+        "只靠即时消息",
+        "没有书面记录",
+        "把所有事都拖到同步会"
+      ],
+      "followups": [
+        "跨时区时，紧急问题你怎么定义和升级？"
+      ],
+      "stages": [
+        "hiring_manager",
+        "cross"
+      ],
+      "job_types": [
+        "experienced"
+      ]
+    }
+  ],
+  "ask_company": [
+    {
+      "theme": "岗位",
+      "questions": [
+        "这个岗位前三个月的成功标准是什么？",
+        "新增编制还是替补？",
+        "团队现在多少人，汇报给谁？"
+      ]
+    },
+    {
+      "theme": "团队",
+      "questions": [
+        "团队的分工与协作方式？",
+        "新人的带教机制？",
+        "近一年团队人员变化？"
+      ]
+    },
+    {
+      "theme": "业务",
+      "questions": [
+        "这个业务线今年的核心目标？",
+        "最大的挑战是什么？",
+        "盈利模式与主要客户？"
+      ]
+    },
+    {
+      "theme": "成长",
+      "questions": [
+        "晋升路径与评估周期？",
+        "公司支持哪些学习/认证？",
+        "内部转岗机制？"
+      ]
+    },
+    {
+      "theme": "薪酬",
+      "questions": [
+        "薪资结构与发放节奏？",
+        "社保公积金基数？",
+        "年终奖/奖金的计算口径？"
+      ]
+    },
+    {
+      "theme": "流程",
+      "questions": [
+        "后续还有几轮面试？",
+        "大概什么时候能出结果？",
+        "入职需要准备哪些材料？"
+      ]
+    },
+    {
+      "theme": "风险",
+      "questions": [
+        "这个岗位为什么现在开放？",
+        "团队近期是否有调整计划？",
+        "岗位是直招还是外包/派遣？"
+      ]
+    }
+  ],
+  "salary_scripts": {
+    "delay": "我目前的重点是想先确认岗位匹配度和团队情况。薪资方面，我相信贵司有成熟的体系，方便先介绍一下这个岗位的预算区间和薪资结构吗？",
+    "range": "结合我目前的经历和市场情况，我的期望是 {min}-{max}（月薪，按 {months} 薪），具体可以看整体总包和职责范围。",
+    "counter": "感谢给出的方案。我对岗位和团队都很认可，想再沟通一下：如果 base 能到 {target}，我可以更快确认。除了 base，也想了解签字费、绩效系数或调薪周期是否有空间。",
+    "competing": "我确实在推进另一个机会，但我更看重这里的业务和团队。如果能在这个方向上缩小差距，我会优先考虑贵司。",
+    "no_number": "我不想因为一个数字错过合适的机会，也不想给出不负责的报价。能否先告诉我岗位的预算区间？我再结合总包给一个明确的答复。",
+    "public_sector": "公务员/事业单位的薪酬按国家和地方规定执行，我更关注岗位匹配、服务期和成长路径；如果有绩效、补贴或人才政策，也请帮忙介绍一下。",
+    "foreign": "I'd like to understand the total package: base, bonus target, equity, allowances, and the review cycle. Based on the scope, my expectation is {min}-{max} total cash.",
+    "equity": "股权/期权部分我想确认口径：授予数量、行权价、成熟周期、回购与离职处理分别是什么？这部分我按年化价值 {target} 的口径来评估，可以帮我确认吗？",
+    "probation": "试用期的薪资比例、时长与转正标准是什么？试用期社保公积金是否按同一基数缴纳？转正后的薪资区间是 {min}-{max}、按 {months} 薪发吗？"
+  },
+  "followups": {
+    "thank_you": "主题：感谢面试机会 — {name}应聘{job}\n\n{interviewer}老师您好：\n\n感谢您今天的时间。今天聊到{point}，让我对{company}的{job}有了更具体的了解，也更确认自己的{strength}能帮上忙。\n\n如果有需要补充的材料，请随时告诉我。期待后续消息。\n\n{name}\n{phone}",
+    "no_response": "主题：跟进应聘进度 — {name} / {job}\n\n{interviewer}老师您好：\n\n我是{date}面试{job}的{name}。想跟进一下后续流程与时间安排。如果还需要我补充任何信息，请告诉我。\n\n谢谢！\n{name}\n{phone}",
+    "offer_accept": "主题：接受offer — {name} / {job}\n\n{hr}老师您好：\n\n感谢贵司的认可，我接受{job}的offer。我会按约定时间{date}到岗，并准备好入职材料。\n\n关于{open_item}，想再确认一下具体安排。\n\n{name}",
+    "offer_decline": "主题：感谢offer — {name} / {job}\n\n{hr}老师您好：\n\n非常感谢贵司的认可与时间。经过慎重考虑，我决定接受另一个更匹配当前方向的机会，特此告知，避免影响贵司招聘安排。\n\n希望未来有机会合作。\n\n{name}",
+    "interview_confirm": "主题：确认面试安排 — {name}应聘{job}\n\n{interviewer}老师您好：\n\n确认收到 {company} {job} 的面试邀约，我会准时参加。想再确认三点：面试形式与时长、是否需要携带作品或证件、线上会议链接/地址。\n\n如需调整时间我会提前一天告知。\n\n{name}\n{phone}",
+    "reject_feedback": "主题：感谢反馈并请教改进建议 — {name}\n\n{interviewer}老师您好：\n\n感谢 {company} 的面试机会与反馈。尊重本次结果，也想请教一个具体问题：在{point}方面，我还可以补强什么？\n\n如果后续有合适的岗位，也欢迎再联系我。\n\n{name}\n{phone}"
+  },
+  "debrief": [
+    "本轮被问到的 5 个问题，哪些答得不好？具体卡在哪一句？",
+    "面试官反复追问的点是什么？说明他真正担心什么？",
+    "哪些岗位要求我没有证据？下一次面试前补什么？",
+    "我反问的问题，对方回答是否含糊？有没有新的风险信号？",
+    "薪资、地点、到岗时间是否已对齐？下一步时间表是什么？",
+    "需要发感谢信/补材料吗？截止时间是什么？"
+  ]
+}
