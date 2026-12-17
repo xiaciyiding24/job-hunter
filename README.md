@@ -4,9 +4,9 @@
 
 ![封面：求职军师 — Job Hunter](assets/cover.png)
 
-> **中文** | 求职军师是一套可核验的求职流程引擎，覆盖校招、社招、实习与体制内：九步主流程从建档、搜岗排期走到简历定制、逐项同意的网申填写、投递跟踪与日历、面试题包（含 AI 视频面与在线测评）、offer 总包对比和谈薪。23 个 MCP 工具与完整 CLI 全部本地运行，纯 Python 标准库、离线、确定性——不虚构岗位与经历，不替你决定，最终提交始终由你本人点击。
+> **中文** · 求职军师：九步求职流水线，从建档、搜岗、背调、简历、网申到面试、谈薪与 Offer 对比；23 个 MCP 工具、16 篇方法论，离线可跑
 >
-> **English** | Job Hunter is a verifiable job-search engine for campus, experienced and public-sector candidates. Its nine-step workflow runs from profile, search plans and timelines through explainable matching, evidence-graded employer checks, tailored resumes, consent-based web forms with read-back checks, tracker and calendar export, interview packs (including AI video rounds), offer comparison and salary negotiation. Pure standard-library Python, offline and deterministic; 23 MCP tools and a full CLI. It never invents a posting or a line of your experience, and never submits for you.
+> **English** · Job Hunter: a nine-step job-search pipeline from profile, search and vetting to resumes, applications, interviews, offer comparison and negotiation; 23 MCP tools, 16 playbooks, offline
 
 **中文** · [⚡ 30 秒上手](#quickstart) · [English ↓](#english) · [完整流程 ↓](#workflow) · [下载 ZIP](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip)
 
