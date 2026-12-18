@@ -146,9 +146,14 @@ class TestSkillSafety(unittest.TestCase):
                 self.assertIsNone(pattern.search(text), "%s: %s" % (path.name, pattern.pattern))
 
     def test_size_and_file_budget(self):
-        total = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file())
+        # 包体积/文件数预算只统计交付文件，排除 VCS 与缓存元数据：
+        # .git 等不属于 git archive 分发包，本地历史膨胀不应触发预算。
+        skip_dirs = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+        files = [p for p in ROOT.rglob("*")
+                 if p.is_file() and not (set(p.relative_to(ROOT).parts) & skip_dirs)]
+        total = sum(p.stat().st_size for p in files)
         self.assertLess(total, 3 * 1024 * 1024)
-        self.assertLess(len([p for p in ROOT.rglob("*") if p.is_file()]), 200)
+        self.assertLess(len(files), 200)
 
 
 if __name__ == "__main__":
