@@ -18,6 +18,7 @@ author: Skill of Me
 category: 09-OperationsHR
 allowed-tools: Bash, Read, Write, WebSearch, WebFetch
 user-invocable: true
+license: MIT
 ---
 
 # 求职军师 · Job Hunter
@@ -142,7 +143,7 @@ job-hunter/（仓库根）
 └── requirements.txt
 ```
 
-本仓库是可独立安装的 stand-alone 技能包：根目录另有 `README.md`（中英双语）、`assets/cover.png`（README 专用封面）、`LICENSE.md`（CC BY 4.0）与 `tests/`。不含外层专家包的 Agent 定义、头像清单或构建脚本。
+本仓库是可独立安装的 stand-alone 技能包：根目录另有 `README.md`（中英双语）、`assets/cover.png`（README 专用封面）、`LICENSE`（MIT）与 `tests/`。不含外层专家包的 Agent 定义、头像清单或构建脚本。
 
 ## 八、参考文档索引
 

@@ -267,6 +267,6 @@ Sensitive fields stay blank until you consent field by field. Never enter passwo
 
 ## License / 许可
 
-CC BY 4.0 © 2026 Skill of Me · 见 [LICENSE.md](LICENSE.md)。
+MIT License © 2026 xiaciyiding24 · 见 [LICENSE](LICENSE)。
 
 <p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>
