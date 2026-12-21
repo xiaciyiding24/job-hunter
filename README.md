@@ -8,6 +8,8 @@
 >
 > **English** · Job Hunter: a nine-step job-search pipeline from profile, search and vetting to resumes, applications, interviews, offer comparison and negotiation; 23 MCP tools, 16 playbooks, offline
 
+**Start here / 从这里开始** · [⚡ Quickstart / 30 秒上手](#quickstart) · [English](#english) · [Download ZIP / 下载](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip) · [All 29 Skills / 全部合集](https://github.com/xiaciyiding24/xiaciyiding24)
+
 **中文** · [⚡ 30 秒上手](#quickstart) · [English ↓](#english) · [完整流程 ↓](#workflow) · [下载 ZIP](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip)
 
 <a id="quickstart"></a>
@@ -264,6 +266,13 @@ Sensitive fields stay blank until you consent field by field. Never enter passwo
 <p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>
 
 ---
+
+
+
+## 使用边界 / Usage boundaries
+
+- **中文**：请先阅读 `SKILL.md` 与仓库内的 `references/`；核验输入、来源、假设与输出，再用于实际决策。涉及外部发送、提交、付款、投资或隐私数据时，最终操作由用户确认。
+- **English**: Read `SKILL.md` and the repository references first. Verify inputs, sources, assumptions and outputs before acting. For external messages, submissions, payments, investments or private data, the user should make the final decision.
 
 ## License / 许可
 
