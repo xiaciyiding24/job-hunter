@@ -4,7 +4,7 @@ display_name: 求职军师
 display_name_en: Job Hunter
 description: End-to-end job hunting for campus, experienced and public-sector candidates. Verifiable search plans, explainable matching, evidence-graded employer checks, ATS-aware resumes, consent-based web-form plans with read-back verification, application tracking and calendar export, offer comparison, interview packs (including AI video interviews) and salary negotiation. Use when the user asks to find jobs, screen postings, vet an employer, tailor a resume, fill an application form, track applications, compare offers, or prepare for an interview.
 description_zh: 覆盖校招、社招、实习与体制内的全流程求职技能：检索计划、岗位解析与可解释匹配、证据分级背调、按 JD 定制简历与求职信、逐项同意的网申填写计划与回读校验、投递看板与日历导出、offer 总包对比、求职时间线、AI 视频面与测评题库、谈薪话术。
-description_en: End-to-end job hunting for campus, experienced and public-sector candidates — verifiable search plans, explainable matching, evidence-graded employer checks, tailored resumes, consent-based application filling, tracking and calendar export, offer comparison, interview and salary coaching.
+description_en: "End-to-end job hunting for campus, experienced and public-sector candidates — verifiable search plans, explainable matching, evidence-graded employer checks, JD-tailored resumes, consent-based application plans with read-back verification, application tracking and calendar export, interview and assessment prep (including AI video interviews), offer comparison and salary negotiation."
 examples_zh:
 - "帮我按上海产品岗做一份 12 周求职计划，并列出每周要做的事"
 - "把这两个 offer 按总包、现金占比和成长性做对比，告诉我签约前该问什么"
