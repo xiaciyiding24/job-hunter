@@ -8,7 +8,7 @@
 >
 > **English** · Job Hunter: a nine-step job-search pipeline from profile, search and vetting to resumes, applications, interviews, offer comparison and negotiation; 23 MCP tools, 16 playbooks, offline
 
-**Start here / 从这里开始** · [⚡ Quickstart / 30 秒上手](#quickstart) · [English](#english) · [Download ZIP / 下载](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip) · [All 29 Skills / 全部合集](https://github.com/xiaciyiding24/xiaciyiding24)
+**Start here / 从这里开始** · [⚡ Quickstart / 30 秒上手](#quickstart) · [English](#english) · [Download ZIP / 下载](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip) · [All 30 Skills / 全部合集](https://github.com/xiaciyiding24/xiaciyiding24)
 
 **中文** · [⚡ 30 秒上手](#quickstart) · [English ↓](#english) · [完整流程 ↓](#workflow) · [下载 ZIP](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip)
 
@@ -23,7 +23,7 @@
 
 > Install this skill: https://github.com/xiaciyiding24/job-hunter . Read SKILL.md, run `python scripts/selfcheck.py`, then create the demo profile and try the matcher following the README quickstart (`python scripts/jobhunter_cli.py init --demo --force --profile .demo/profile.json` and `python scripts/jobhunter_cli.py match --profile .demo/profile.json --jobs data/demo_jobs.json --detail`). Explain why the top result, “示例云科技（上海）有限公司 · 高级产品经理（B 端）”, scores 90 and what I should do next.
 
-[![Download ZIP](https://img.shields.io/badge/Download_ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip) [![All_29_Skills](https://img.shields.io/badge/All_29_Skills-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xiaciyiding24/xiaciyiding24)
+[![Download ZIP](https://img.shields.io/badge/Download_ZIP-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xiaciyiding24/job-hunter/releases/latest/download/job-hunter.zip) [![All_30_Skills](https://img.shields.io/badge/All_30_Skills-0969da?style=for-the-badge&logo=github&logoColor=white)](https://github.com/xiaciyiding24/xiaciyiding24)
 
 ⭐ [喜欢就点个 Star / Star this repo](https://github.com/xiaciyiding24/job-hunter/stargazers) — 你的 Star 会帮助更多人发现这个 Skill。/ Your star helps more people discover it.
 
